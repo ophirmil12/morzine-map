@@ -176,7 +176,7 @@
   // Phones are the main target: lighter rendering there (no antialiasing, pixel ratio capped at 2).
   const isPhone = window.matchMedia('(max-width: 760px)').matches;
   const map = new maplibregl.Map({
-    container: 'map', style: BASE_STYLE, ...START, minZoom: 11,
+    container: 'map', style: BASE_STYLE, ...START, pitch: isPhone ? 0 : START.pitch, minZoom: 11,   // phones open in 2D
     maxPitch: 75, maxZoom: 17.5, maxBounds: BOUNDS, hash: 'view', attributionControl: false,
     pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
     canvasContextAttributes: { antialias: !isPhone }
@@ -221,7 +221,7 @@
     map.addSource('dem-shade', { type: 'raster-dem', tiles: [DEM_TILES], encoding: 'terrarium', tileSize: 256, minzoom: 8, maxzoom: SHADE_MAXZOOM, bounds: DEM_BOUNDS });
     map.addLayer({ id: 'hillshade', type: 'hillshade', source: 'dem-shade', paint: { 'hillshade-method': 'igor' } },
       map.getLayer('hillshade-slot') ? 'hillshade-slot' : undefined);  // colours set by BASEMAP.applySeason
-    setTerrain(true);
+    setTerrain(!isPhone);   // phones open in 2D (about twice as smooth); the 3D button brings the terrain back
     // Contour lines: desktop only (they are computed in the browser; phones skip the work).
     if (!isPhone) {
       const s = document.createElement('script');

@@ -75,6 +75,7 @@ whether it costs work on every frame, every move or every minute. If it does, fi
 
 ## Layout and behaviour the office asked for
 
+- Phones open in 2D (flat, no tilt): 3D halves the frame rate there. The 3D button turns it on.
 - The map opens on Morzine village. Default layers: Ski runs, Lifts, Snow parks, Mountain restaurants,
   Toilets, Pinned places.
 - **Snow parks** are the office's own park lines (with live status), moved out of Ski runs. They are drawn
