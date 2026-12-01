@@ -3187,6 +3187,110 @@
   "osm-way-258907441": {
    "name": "CABRI",
    "description": ""
+  },
+  "osm-node-11618608589": {
+   "name": "Toilets at the bottom of the Pleney gondola",
+   "description": ""
+  },
+  "osm-node-11618906784": {
+   "name": "Toilets at the top of the Pleney gondola",
+   "description": ""
+  },
+  "osm-node-11621975720": {
+   "name": "Toilets on the Pleney plateau",
+   "description": ""
+  },
+  "osm-node-9953030865": {
+   "name": "Toilets at the bottom of the Crusaz chairlift",
+   "description": ""
+  },
+  "osm-node-10787041404": {
+   "name": "Toilets near the police station",
+   "description": ""
+  },
+  "osm-way-798785905": {
+   "name": "Toilets at the bottom of the Nyon cable car",
+   "description": ""
+  },
+  "osm-node-8809991424": {
+   "name": "Toilets at the bottom of the Chamossière chairlift",
+   "description": ""
+  },
+  "osm-node-10016953726": {
+   "name": "Toilets at the top of the Pointe de Nyon chairlift",
+   "description": ""
+  },
+  "osm-node-672932122": {
+   "name": "Toilets in the Mont Chéry gondola station",
+   "description": ""
+  },
+  "osm-node-11242316341": {
+   "name": "Toilets on Place du Pressenage",
+   "description": ""
+  },
+  "osm-node-1216365883": {
+   "name": "Toilets in Les Gets centre",
+   "description": ""
+  },
+  "osm-node-12154604388": {
+   "name": "Toilets near the Stade lift",
+   "description": ""
+  },
+  "osm-node-12146590154": {
+   "name": "Toilets at the bottom of the Chavannes gondola",
+   "description": ""
+  },
+  "osm-node-11375593598": {
+   "name": "Toilets in Les Gets village",
+   "description": ""
+  },
+  "osm-node-11253528532": {
+   "name": "Toilets at the Ecole car park",
+   "description": ""
+  },
+  "osm-node-11251506529": {
+   "name": "Toilets near the Turche drag lift",
+   "description": ""
+  },
+  "osm-node-11251422941": {
+   "name": "Toilets at the bottom of the Perrières Express chairlift",
+   "description": ""
+  },
+  "osm-node-5332894222": {
+   "name": "Toilets on the Chavannes plateau",
+   "description": ""
+  },
+  "osm-node-11355736152": {
+   "name": "Toilets at the bottom of the Ranfoilly Express chairlift",
+   "description": ""
+  },
+  "osm-node-12154612411": {
+   "name": "Toilets at the Encrenaz car park",
+   "description": ""
+  },
+  "osm-node-13646958580": {
+   "name": "Toilets at the bottom of the Prodains cable car",
+   "description": ""
+  },
+  "osm-node-11378653676": {
+   "name": "Toilets at the top of the Prodains cable car",
+   "description": ""
+  },
+  "osm-node-6620799532": {
+   "name": "Toilets at the bottom of the Dromonts drag lifts",
+   "description": ""
+  },
+  "osm-way-462423122": {
+   "name": "Toilets near the Chapelle drag lift",
+   "description": ""
+  },
+  "osm-node-13653188172": {
+   "name": "Toilets at the bottom of the Proclou chairlift",
+   "description": ""
+  },
+  "osm-node-11378688671": {
+   "name": "Toilets at the bottom of the Fornet chairlift",
+   "description": ""
   }
  },
  "categories": {
@@ -3315,6 +3419,8 @@
   "shops_and_services": "Commerces et services",
   "ski_lift": "Remontées mécaniques",
   "ski_trail": "Pistes de ski",
-  "stops": "Arrêts"
+  "snowpark": "Snowparks",
+  "stops": "Arrêts",
+  "toilets": "Toilettes"
  }
 }

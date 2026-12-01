@@ -15,7 +15,8 @@ Writes
   cold_storage/site_texts/         the site's French texts and the it/de/nl labels
 Events are skipped: they go out of date quickly.
 Hand-made overlays from data_src/: mountain_food.json (restaurant group),
-ski_fixes_2027.json (lifts and pistes changed since the office data, lines from OSM)
+ski_fixes_2027.json (lifts and pistes changed since the office data, lines from OSM),
+snowparks.json (snow park group), toilets.json (toilets group, with places from OSM)
 and ski_descriptions_en.json (piste and lift texts).
 """
 import hashlib
@@ -340,6 +341,49 @@ def main():
         with open(fix_path, encoding="utf-8") as fh:
             fix = json.load(fh)
         apply_ski_fixes(fix, trails, content)
+
+    # Snow parks get their own layer, shown by default. They are the office's own lines (pistes with
+    # live status), moved out of Ski runs. data_src/snowparks.json lists them and says how they were chosen.
+    sp_path = os.path.join(ROOT, "data_src", "snowparks.json")
+    if os.path.exists(sp_path):
+        with open(sp_path, encoding="utf-8") as fh:
+            sp = json.load(fh)
+        ids = {x["id"] for x in sp["lines"]}
+        lost = ids - {f["properties"]["id"] for f in trails}
+        if lost:  # the office dropped or re-keyed them: check data_src/snowparks.json
+            print("  snow parks: ids no longer in the office data:", sorted(lost))
+        for f in trails:
+            if f["properties"]["id"] in ids:
+                f["properties"]["family"] = sp["family"]
+        fams[sp["family"]] = {"code": sp["family"], "color": sp["color"], "icon": sp["icon"], "label": sp["label"]}
+        print("snow park lines:", sum(f["properties"]["family"] == sp["family"] for f in trails))
+
+    # Public toilets get their own layer, shown by default: the office's five (all in Morzine village)
+    # and hand-checked ones from OpenStreetMap. data_src/toilets.json says how they were chosen.
+    wc_path = os.path.join(ROOT, "data_src", "toilets.json")
+    if os.path.exists(wc_path):
+        with open(wc_path, encoding="utf-8") as fh:
+            wc = json.load(fh)
+        office = set(wc["office_ids"])
+        lost = office - {f["properties"]["id"] for f in pois}
+        if lost:
+            print("  toilets: ids no longer in the office data:", sorted(lost))
+        for f in pois:
+            if f["properties"]["id"] in office:
+                f["properties"]["family"] = wc["family"]
+                f["properties"]["category"] = wc["category"]
+        for e in wc["add"]:
+            uid = "osm-" + e["osm"].replace("/", "-")
+            pois.append({"type": "Feature",
+                         "properties": {"id": uid, "family": wc["family"], "category": wc["category"],
+                                        "seasons": ["winter"]},
+                         "geometry": {"type": "Point", "coordinates": [e["lon"], e["lat"]]}})
+            content["fr"]["items"][uid] = {"name": e["name"], "description": ""}
+            content["en"]["items"][uid] = {"name": e["name"], "description": e["description"]}
+        cat = cats.get(wc["category"], {})
+        fams[wc["family"]] = {"code": wc["family"], "color": cat.get("color"), "icon": cat.get("icon"),
+                              "label": cat.get("label")}
+        print("toilets:", sum(f["properties"]["family"] == wc["family"] for f in pois))
 
     # Pinned places (the House and others) are not built here: they live in the location Worker's
     # database and are edited on the admin page (server/live-location/, site/js/places.js).

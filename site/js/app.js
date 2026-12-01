@@ -26,12 +26,14 @@
   const LINE_GROUPS = {
     pistes:  { families: ['ski_trail'], icon: 'downhill_skiing', color: '#1b65d4' },
     lifts:   { families: ['ski_lift', 'mtb_lift'], icon: '@lift', color: '#3b444d' },
+    // Snow parks are piste lines (with live status) drawn like pistes, plus a marker at each park.
+    snowparks: { families: ['snowpark'], marker: true },
     nordic:  { families: ['nordic_ski_trail'], icon: 'nordic_walking', color: '#1b65d4' },
     routes:  { families: ['activity_routes'], icon: 'hiking', color: '#8a56b6' },
     mtb:     { families: ['mtb_trail'], icon: 'directions_bike', color: '#c2410c' },
     running: { families: ['trail_running'], icon: 'directions_run', color: '#0f766e' }
   };
-  const POI_ORDER = ['pinned', 'mountain_restaurants', 'activities', 'restaurants', 'bars', 'accommodations', 'rental_accommodation',
+  const POI_ORDER = ['pinned', 'mountain_restaurants', 'toilets', 'activities', 'restaurants', 'bars', 'accommodations', 'rental_accommodation',
     'shops_and_services', 'producers', 'stops'];
   // Piste colours as on the original site.
   const DIFF_COLOR = { novice: '#66BE58', easy: '#1B65D4', intermediate: '#E11C1C', advanced: '#111111' };
@@ -39,7 +41,7 @@
   const CLOSED_COLOR = '#a3acb5';   // lifts and pistes closed right now (live status)
 
   // Layers shown when the map opens, per season; the others start switched off.
-  const DEFAULT_ON = { winter: ['pistes', 'lifts', 'mountain_restaurants', 'pinned'], summer: ['lifts', 'mtb'] };
+  const DEFAULT_ON = { winter: ['pistes', 'lifts', 'snowparks', 'mountain_restaurants', 'toilets', 'pinned'], summer: ['lifts', 'mtb'] };
 
   // ------------------------------------------------------------------ state
   const qs = new URLSearchParams(location.search);
@@ -141,6 +143,12 @@
     p.search = (p.name + ' ' + I18N.category(p.category) + ' ' + I18N.family(p.family)).toLowerCase()
       .normalize('NFD').replace(/[̀-ͯ]/g, '');
     const rec = { f, p, isLine };
+    // Line groups with a marker (snow parks): one point at the line's marker, drawn by the point
+    // layers with the group's look. It carries the line's id, so a tap opens the line.
+    if (isLine && (LINE_GROUPS[p.group] || {}).marker) {
+      rec.mark = { type: 'Feature', geometry: { type: 'Point', coordinates: p.point },
+        properties: { id: p.id, name: p.name, family: p.family, iconKey: p.iconKey, color: look.color } };
+    }
     all.push(rec); byId[p.id] = rec;
   }
 
@@ -252,7 +260,7 @@
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': '#ffd400', 'line-width': width(11), 'line-blur': 1 } });
     addSki({ id: 'pistes', type: 'line', source: 'trails',
-      filter: ['all', notLift, ['==', ['get', 'family'], 'ski_trail']],
+      filter: ['all', notLift, ['in', ['get', 'family'], ['literal', ['ski_trail', 'snowpark']]]],
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': diffColor,
         'line-width': hoverWidth(2.3, 3.6) } });
@@ -546,7 +554,8 @@
           { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: last } });
       }
       map.getSource('lift-ends').setData({ type: 'FeatureCollection', features: ends });
-      map.getSource('pois').setData({ type: 'FeatureCollection', features: pts.map((r) => r.f) });
+      map.getSource('pois').setData({ type: 'FeatureCollection',
+        features: pts.map((r) => r.f).concat(lines.filter((r) => r.mark).map((r) => r.mark)) });
     }
     renderChips();
     renderList();

@@ -75,7 +75,11 @@ whether it costs work on every frame, every move or every minute. If it does, fi
 
 ## Layout and behaviour the office asked for
 
-- The map opens on Morzine village. Default layers: Ski runs, Lifts, Mountain restaurants, Pinned places.
+- The map opens on Morzine village. Default layers: Ski runs, Lifts, Snow parks, Mountain restaurants,
+  Toilets, Pinned places.
+- **Snow parks** are the office's own park lines (with live status), moved out of Ski runs. They are drawn
+  like pistes, with one park marker each (`marker: true` in `LINE_GROUPS`, `site/js/app.js`). A tap on the
+  marker opens the line's card.
 - **Pinned places** (the House and others) live in the location Worker's database and are edited on
   the admin page. `site/js/places.js` fetches them once when the map opens (at most every 15 minutes),
   keeps a copy on the phone, and draws each with its own emoji and colour at every zoom.
@@ -125,6 +129,9 @@ whether it costs work on every frame, every move or every minute. If it does, fi
 - **Never execute the original site's JavaScript.** `tools/nuxt_parse.py` reads it as text.
 - **Our own corrections live in `data_src/`** and are applied by the fetch script. Do not hand-edit `site/data/`.
   - `mountain_food.json`: the Mountain restaurants group
+  - `snowparks.json`: the Snow parks group (office line ids, and what was left out and why)
+  - `toilets.json`: the Toilets group: the office's five, plus hand-checked ones from OpenStreetMap
+    with their OSM ids
   - `ski_descriptions_en.json`: piste and lift texts
   - `ski_fixes_2027.json`: lift and piste changes for winter 2026-27
   - `lift_bottoms.json`: bottom station of each lift (made by `tools/lift_bottoms.py` from the

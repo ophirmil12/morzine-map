@@ -613,6 +613,10 @@
     "selected": "downhill_skiing"
    }
   },
+  "snowpark": {
+   "color": "#FAB333",
+   "icon": "snowboarding"
+  },
   "stops": {
    "color": "#006FD6",
    "icon": {
@@ -620,6 +624,10 @@
     "big": null,
     "selected": "bus-stop"
    }
+  },
+  "toilets": {
+   "color": "#193DBE",
+   "icon": "toilet"
   }
  }
 }

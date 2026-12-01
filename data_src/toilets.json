@@ -1,0 +1,40 @@
+{
+ "about": "Public toilets get their own layer, shown when the map opens. Chosen 2026-12-01. The office lists five, all in Morzine village (moved here from Shops and services by id). The others come from OpenStreetMap (amenity=toilets, queried 2026-12-01; four of the office's five match OSM nodes within 2 m). Kept: toilets at lift stations, on the slopes and in the villages of Morzine, Les Gets and Avoriaz. Left out: the Swiss side (Les Crosets, Morgins and beyond), the Montriond lake shore, the valley villages (Saint-Jean-d'Aulps, Montriond chef-lieu, Pont des Gets), a building 600 m from any run near Ardent (way 66893974), a hiking dry toilet (way 1277863549), a cross-country-season toilet south of Ranfoilly that no run or trail on the map reaches (node 12606949804), and way 225315416, the same toilets as the office's Tourist Office ones. Names and descriptions are ours, from the OSM tags (fee, wheelchair, changing_table, opening_hours, level). Positions are the OSM ones.",
+ "family": "toilets",
+ "category": "toilets",
+ "office_ids": [
+  "7c410cd9-b6f4-48d0-85bb-53eb83b56716",
+  "dd7a4b6a-5f06-434d-b6b6-20f799b03851",
+  "e94da3d7-165b-4dda-a240-7998bdf3aa86",
+  "46414cee-35ed-4e14-8316-b9737903d0d8",
+  "e4330850-2732-434e-988c-53f2a4677e1c"
+ ],
+ "add": [
+  {"osm": "node/11618608589", "lon": 6.70189, "lat": 46.17995, "resort": "Morzine", "name": "Toilets at the bottom of the Pleney gondola", "description": "These free toilets are open from 8:00 to 17:00. They are wheelchair accessible."},
+  {"osm": "node/11618906784", "lon": 6.69249, "lat": 46.16997, "resort": "Morzine", "name": "Toilets at the top of the Pleney gondola", "description": "These toilets are next to the top station of the Pleney gondola."},
+  {"osm": "node/11621975720", "lon": 6.6887, "lat": 46.16877, "resort": "Morzine", "name": "Toilets on the Pleney plateau", "description": "These toilets are beside the Chardon Bleu run, near the start of the Pleney cross-country loops."},
+  {"osm": "node/9953030865", "lon": 6.70134, "lat": 46.18035, "resort": "Morzine", "name": "Toilets at the bottom of the Crusaz chairlift", "description": "These toilets are at the foot of the Pleney slopes, next to the Crusaz chairlift."},
+  {"osm": "node/10787041404", "lon": 6.70802, "lat": 46.17906, "resort": "Morzine", "name": "Toilets near the police station", "description": "These free toilets are in Morzine village. They are wheelchair accessible."},
+  {"osm": "way/798785905", "lon": 6.71618, "lat": 46.16623, "resort": "Morzine", "name": "Toilets at the bottom of the Nyon cable car", "description": "These free toilets are next to the Nyon cable car. They are wheelchair accessible."},
+  {"osm": "node/8809991424", "lon": 6.71016, "lat": 46.13854, "resort": "Morzine", "name": "Toilets at the bottom of the Chamossière chairlift", "description": "These toilets are on the slopes, at the bottom of the Chamossière chairlift."},
+  {"osm": "node/10016953726", "lon": 6.72248, "lat": 46.14764, "resort": "Morzine", "name": "Toilets at the top of the Pointe de Nyon chairlift", "description": "These toilets are at the top of the Pointe de Nyon chairlift, where L'Aigle Rouge starts."},
+  {"osm": "node/672932122", "lon": 6.66989, "lat": 46.16079, "resort": "Les Gets", "name": "Toilets in the Mont Chéry gondola station", "description": "These free toilets are on the first floor of the Mont Chéry gondola station."},
+  {"osm": "node/11242316341", "lon": 6.67073, "lat": 46.1607, "resort": "Les Gets", "name": "Toilets on Place du Pressenage", "description": "These free toilets are in Les Gets village, by the bus stop. They are wheelchair accessible."},
+  {"osm": "node/1216365883", "lon": 6.6714, "lat": 46.1601, "resort": "Les Gets", "name": "Toilets in Les Gets centre", "description": "These free toilets are open day and night."},
+  {"osm": "node/12154604388", "lon": 6.66994, "lat": 46.15864, "resort": "Les Gets", "name": "Toilets near the Stade lift", "description": "These free toilets are at the bottom of the village slopes in Les Gets."},
+  {"osm": "node/12146590154", "lon": 6.66855, "lat": 46.15715, "resort": "Les Gets", "name": "Toilets at the bottom of the Chavannes gondola", "description": "These free toilets have a baby changing table. Wheelchair access is limited."},
+  {"osm": "node/11375593598", "lon": 6.66475, "lat": 46.15631, "resort": "Les Gets", "name": "Toilets in Les Gets village", "description": "These free toilets are about 250 m from the Vieux Chêne drag lift. They are wheelchair accessible."},
+  {"osm": "node/11253528532", "lon": 6.67169, "lat": 46.15209, "resort": "Les Gets", "name": "Toilets at the Ecole car park", "description": "These free toilets are at the bottom of the Retour Parking Ecole run and have a baby changing table. They are wheelchair accessible."},
+  {"osm": "node/11251506529", "lon": 6.66557, "lat": 46.14893, "resort": "Les Gets", "name": "Toilets near the Turche drag lift", "description": "These free toilets are beside the Vorosses run. They are wheelchair accessible."},
+  {"osm": "node/11251422941", "lon": 6.65801, "lat": 46.14898, "resort": "Les Gets", "name": "Toilets at the bottom of the Perrières Express chairlift", "description": "These free toilets are next to the Perrières car park. They are wheelchair accessible."},
+  {"osm": "node/5332894222", "lon": 6.68619, "lat": 46.14751, "resort": "Les Gets", "name": "Toilets on the Chavannes plateau", "description": "These free toilets are at the bottom of the Ébauds rope tow."},
+  {"osm": "node/11355736152", "lon": 6.68334, "lat": 46.13682, "resort": "Les Gets", "name": "Toilets at the bottom of the Ranfoilly Express chairlift", "description": "These free toilets are on the slopes. They are wheelchair accessible."},
+  {"osm": "node/12154612411", "lon": 6.63443, "lat": 46.1732, "resort": "Les Gets", "name": "Toilets at the Encrenaz car park", "description": "These toilets are on the Mont Chéry side, near the end of the Retour Parking Encrenaz run."},
+  {"osm": "node/13646958580", "lon": 6.75545, "lat": 46.18913, "resort": "Avoriaz", "name": "Toilets at the bottom of the Prodains cable car", "description": "These toilets are at Les Prodains, next to the cable car up to Avoriaz."},
+  {"osm": "node/11378653676", "lon": 6.77488, "lat": 46.18756, "resort": "Avoriaz", "name": "Toilets at the top of the Prodains cable car", "description": "These toilets are at the top station of the Prodains cable car in Avoriaz."},
+  {"osm": "node/6620799532", "lon": 6.7766, "lat": 46.19109, "resort": "Avoriaz", "name": "Toilets at the bottom of the Dromonts drag lifts", "description": "These free toilets are in Avoriaz village, beside the Dromonts run."},
+  {"osm": "way/462423122", "lon": 6.76828, "lat": 46.19657, "resort": "Avoriaz", "name": "Toilets near the Chapelle drag lift", "description": "These toilets are on the Avoriaz plateau, near the Chapelle snow park."},
+  {"osm": "node/13653188172", "lon": 6.75218, "lat": 46.19531, "resort": "Avoriaz", "name": "Toilets at the bottom of the Proclou chairlift", "description": "These toilets are at the bottom of the Proclou chairlift, between Super-Morzine and Avoriaz."},
+  {"osm": "node/11378688671", "lon": 6.78793, "lat": 46.17884, "resort": "Avoriaz", "name": "Toilets at the bottom of the Fornet chairlift", "description": "These toilets are on the slopes at the bottom of the Fornet chairlift, in the Arare and Chavanette area."}
+ ]
+}

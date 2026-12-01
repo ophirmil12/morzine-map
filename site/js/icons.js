@@ -27,8 +27,12 @@ const ICONS = (() => {
   };
   const SITE_BY_FAMILY = {
     ski_trail: 'alpine-skiing', ski_lift: 'chairlift', mtb_lift: 'chairlift', nordic_ski_trail: 'nordic-skiing',
-    activity_routes: 'hiking', mtb_trail: 'mountain-bike', accommodations: 'accommodation', stops: 'directions-bus'
+    activity_routes: 'hiking', mtb_trail: 'mountain-bike', accommodations: 'accommodation', stops: 'directions-bus',
+    toilets: 'toilet'
   };
+  // Families whose look ignores the category: snow park lines keep their piste category (and line
+  // colour) but get the park badge and marker (data/categories.json: colour and snowboarding glyph).
+  const FAMILY_ONLY = new Set(['snowpark']);
   // Material Symbols where the site's data names something that is not a Material glyph.
   const MATERIAL_ALIAS = {
     bar: 'local_bar', store: 'storefront', parking: 'local_parking', taxi: 'local_taxi', publictransport: 'directions_bus',
@@ -45,7 +49,7 @@ const ICONS = (() => {
   };
   const FAMILY_MATERIAL = {
     activities: 'local_activity', shops_and_services: 'storefront', restaurants: 'restaurant', bars: 'local_bar',
-    mountain_restaurants: 'restaurant', pinned: 'push_pin', rental_accommodation: 'cottage', producers: 'agriculture', trail_running: 'directions_run', _default: 'location_on'
+    mountain_restaurants: 'restaurant', snowpark: 'snowboarding', pinned: 'push_pin', rental_accommodation: 'cottage', producers: 'agriculture', trail_running: 'directions_run', _default: 'location_on'
   };
   const FAMILY_COLOR = { nordic_ski_trail: '#1B65D4', trail_running: '#FAB333', stops: '#006FD6', pinned: '#B45309' };
 
@@ -86,6 +90,7 @@ const ICONS = (() => {
   /** {glyph, kind: 'site'|'material'|'emoji', color} for a family/category. */
   function look(family, category) {
     if (custom[category]) return { glyph: custom[category].emoji, kind: 'emoji', color: custom[category].color };
+    if (FAMILY_ONLY.has(family)) category = null;
     const cat = meta.categories[category] || {};
     const fam = meta.families[family] || {};
     const color = cat.color && cat.color !== '#000000' && !/^ski_|^nordic_ski_/.test(category || '')

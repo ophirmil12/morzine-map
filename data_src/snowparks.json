@@ -1,0 +1,17 @@
+{
+ "about": "Snow parks get their own layer, shown when the map opens. Chosen 2026-12-01. They are the office's own lines (pistes in the office data, with live status), moved out of Ski runs into this group by tools/fetch_site_data.py. The list is the lines marked park in data_src/ski_descriptions_en.json. Boardercross courses are included because the operators list them with their parks: Avoriaz's snowpark page (skipass-avoriaz.com/fr/hiver/domaine/avoriaz-snowparks) and Morzine's Eagle Park page (ski-morzine.com/eagle-park/). Left out: Pinguin Park at Le Pleney (a children's fun zone, not called a snow park by the operator), the Avoriaz snowcross runs (ungroomed natural runs), The Stash sous le Telesiege (a blue run) and Mini Boarder Video (part of the Mappys beginner area at Les Gets, no source found). The Arare boardercross (Soba Run) has no line in the office data. The office's two snow park points (Snowpark d'Arare - Nami Park, Snowpark de la Chapelle) stay in Activities.",
+ "family": "snowpark",
+ "color": "#FAB333",
+ "icon": "snowboarding",
+ "label": {"en-US": "Snow parks", "fr-FR": "Snowparks", "it-IT": "Snowpark", "de-DE": "Snowparks", "nl-NL": "Snowparks"},
+ "lines": [
+  {"id": "19594dd9-f7dc-486e-a545-c60572eac521", "name": "SNOWPARK ARARE", "resort": "Avoriaz", "note": "Nami Park"},
+  {"id": "9ecd1b47-73a4-498b-bb67-6c3189f4a945", "name": "SNOWPARK CHAPELLE", "resort": "Avoriaz"},
+  {"id": "db4d0909-c0e9-4bc4-ba4c-56819f729021", "name": "SNOWPARK STASH", "resort": "Avoriaz"},
+  {"id": "1a1a561a-776f-48e3-9a2f-aa83d7b18785", "name": "SNOWPARK LIL STASH", "resort": "Avoriaz", "note": "children's park"},
+  {"id": "4113effd-6533-45db-ab2f-f660e93df05b", "name": "Snowpark des Chavannes", "resort": "Les Gets"},
+  {"id": "39c5a22f-01cb-4fb4-a536-16e95d83f568", "name": "Boarder Déborah Anthonioz", "resort": "Les Gets", "note": "boardercross"},
+  {"id": "b49981f2-28e0-4639-8369-e9f1af98a80f", "name": "Eagle Park", "resort": "Morzine"},
+  {"id": "99d730eb-dfc1-4fe3-9378-7fb8a5707eb2", "name": "Boardercross de Nyon", "resort": "Morzine", "note": "boardercross"}
+ ]
+}
