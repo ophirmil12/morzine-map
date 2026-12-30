@@ -16,8 +16,8 @@ POS = {}   # id -> row, like the "pos" table in server/live-location/schema.sql
 TRACK = []  # rows of the "track" table (emergency record), here without thinning
 SETTINGS = {"sharing_off": False}
 PLACES = {"house-1": {"id": "house-1", "name": "House", "emoji": "🏠", "color": "#B45309",
-                      "description": "1130 Route de la Côte, 74110 La Côte-d'Arbroz, France",
-                      "lat": 46.1901, "lon": 6.673783, "updated": 0}}
+                      "description": "The chalet is in Les Gets. This spot is approximate until we have the exact address.",
+                      "lat": 46.152177, "lon": 6.65449, "updated": 0}}
 ROOT = __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 
 
