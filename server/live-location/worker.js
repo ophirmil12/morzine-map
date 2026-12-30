@@ -2,6 +2,11 @@
 //
 // GET /places: the pinned places (the House and others), edited on the admin page (admin-worker.js).
 //
+// GET /bus?net=lesgets&stops=GET_Puth,GET_Charni: the next buses at these stops, from the free shuttle
+// networks' live feeds (Pysae, GTFS-RT, no key). Reply: { now, deps: [{ trip, stop, t }] }, times in
+// seconds. Only trips already under way are in the feed: the map keeps the timetable for the rest.
+// Each feed is kept BUS_KEEP_MS, so many phones looking at stops make one request to Pysae.
+//
 // POST /pos, with a JSON body:
 //   { id, name, lat, lon, acc, afterHours }   share my position, get everyone else who shares
 //   { id, afterHours }                        get everyone else (only while I am sharing)
@@ -26,6 +31,10 @@ const OPEN_HOUR = 6, CLOSE_HOUR = 20;   // French time
 const MAX_OTHERS = 300;
 const AREA = { w: 6.45, s: 46.03, e: 6.98, n: 46.32 };   // Morzine, Les Gets, Avoriaz and around
 const ORIGINS = ['https://ophirmil12.github.io', 'http://127.0.0.1:8000', 'http://localhost:8000'];
+const BUS_GROUPS = { morzine: 'skibus_morzine-avoriaz', lesgets: 'les-gets' };   // Pysae group per network
+const BUS_KEEP_MS = 20 * 1000;
+const BUS_AHEAD_S = 90 * 60;   // departures up to 90 minutes ahead
+const BUS_MAX = 20;
 
 export default {
   async fetch(request, env) {
@@ -50,6 +59,7 @@ export default {
         headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' }
       });
     }
+    if (path === '/bus' && request.method === 'GET') return bus(new URL(request.url).searchParams, cors);
     if (path !== '/pos' || request.method !== 'POST') return reply({ error: 'not found' }, 404);
 
     let body;
@@ -149,4 +159,54 @@ const round5 = (x) => Math.round(x * 1e5) / 1e5;
 async function publicKey(id) {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('morzine-live:' + id));
   return [...new Uint8Array(hash).slice(0, 6)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ---------------------------------------------------------------- live shuttle times
+const busFeeds = {};   // net -> { t, p: promise of Map stop id -> [[trip, time]] }, per Worker instance
+
+function busFeed(net) {
+  const c = busFeeds[net];
+  if (c && Date.now() - c.t < BUS_KEEP_MS) return c.p;
+  const url = `https://api.pysae.com/api/v4/groups/${BUS_GROUPS[net]}/gtfs-rt/trip-update?format=plaintext`;
+  const p = fetch(url, { headers: { Accept: 'application/json' } }).then((r) => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json();
+  }).then((feed) => {
+    const byStop = new Map();
+    for (const e of feed.entity || []) {
+      const tu = e.tripUpdate;
+      if (!tu || !tu.trip || tu.trip.scheduleRelationship === 'CANCELED') continue;
+      for (const u of tu.stopTimeUpdate || []) {
+        if (u.scheduleRelationship === 'SKIPPED') continue;
+        const t = Number((u.departure && u.departure.time) || (u.arrival && u.arrival.time));
+        if (!t || !u.stopId) continue;
+        if (!byStop.has(u.stopId)) byStop.set(u.stopId, []);
+        byStop.get(u.stopId).push([tu.trip.tripId, t]);
+      }
+    }
+    return byStop;
+  });
+  busFeeds[net] = { t: Date.now(), p };   // a failure is also kept BUS_KEEP_MS: no retry storm
+  return p;
+}
+
+async function bus(params, cors) {
+  const headers = { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=15' };
+  const net = params.get('net');
+  const stops = String(params.get('stops') || '').split(',').filter((s) => /^[\w .:-]{1,40}$/.test(s)).slice(0, 12);
+  if (!BUS_GROUPS[net] || !stops.length) {
+    return new Response(JSON.stringify({ error: 'bad request' }), { status: 400, headers });
+  }
+  const now = Math.floor(Date.now() / 1000);
+  let byStop;
+  try { byStop = await busFeed(net); }
+  catch (e) { return new Response(JSON.stringify({ now, deps: [], error: 'feed' }), { status: 502, headers }); }
+  const deps = [];
+  for (const stop of stops) {
+    for (const [trip, t] of byStop.get(stop) || []) {
+      if (t >= now - 30 && t <= now + BUS_AHEAD_S) deps.push({ trip, stop, t });
+    }
+  }
+  deps.sort((a, b) => a.t - b.t);
+  return new Response(JSON.stringify({ now, deps: deps.slice(0, BUS_MAX) }), { headers });
 }

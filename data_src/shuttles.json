@@ -17,6 +17,7 @@
   {
    "id": "shuttle-lesgets-athena",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.667476,
    "lat": 46.153864,
    "name": "Athéna shuttle stop",
@@ -38,6 +39,7 @@
   {
    "id": "shuttle-lesgets-cabinet-medical",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.667283,
    "lat": 46.158442,
    "name": "Cabinet Médical shuttle stop",
@@ -71,6 +73,7 @@
   {
    "id": "shuttle-lesgets-chantemerle",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.659232,
    "lat": 46.154821,
    "name": "Chantemerle shuttle stop",
@@ -91,6 +94,7 @@
   {
    "id": "shuttle-lesgets-descente-du-lac",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.668386,
    "lat": 46.151212,
    "name": "Descente du lac shuttle stop",
@@ -110,6 +114,7 @@
   {
    "id": "shuttle-lesgets-la-charniaz",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.666761,
    "lat": 46.150503,
    "name": "La Charniaz shuttle stop",
@@ -131,6 +136,7 @@
   {
    "id": "shuttle-lesgets-la-combe",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.641673,
    "lat": 46.14554,
    "name": "La Combe shuttle stop",
@@ -151,6 +157,7 @@
   {
    "id": "shuttle-lesgets-la-corderie",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.65342,
    "lat": 46.151451,
    "name": "La Corderie shuttle stop",
@@ -169,6 +176,7 @@
   {
    "id": "shuttle-lesgets-la-culaz",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.680065,
    "lat": 46.162023,
    "name": "La Culaz shuttle stop",
@@ -191,6 +199,7 @@
   {
    "id": "shuttle-lesgets-la-fruitiere",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.653628,
    "lat": 46.147995,
    "name": "La Fruitière shuttle stop",
@@ -216,6 +225,7 @@
   {
    "id": "shuttle-lesgets-la-grange-neuve",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.666295,
    "lat": 46.155541,
    "name": "La Grange Neuve shuttle stop",
@@ -248,6 +258,7 @@
   {
    "id": "shuttle-lesgets-la-raggia",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.639676,
    "lat": 46.144615,
    "name": "La Raggia shuttle stop",
@@ -273,6 +284,7 @@
   {
    "id": "shuttle-lesgets-la-rappe",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.665066,
    "lat": 46.158298,
    "name": "La Rappe shuttle stop",
@@ -293,6 +305,7 @@
   {
    "id": "shuttle-lesgets-la-vouagere",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.646867,
    "lat": 46.145408,
    "name": "La Vouagère shuttle stop",
@@ -318,6 +331,7 @@
   {
    "id": "shuttle-lesgets-lassare",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.672619,
    "lat": 46.176216,
    "name": "Lassare shuttle stop",
@@ -341,6 +355,7 @@
   {
    "id": "shuttle-lesgets-le-benevy",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.666147,
    "lat": 46.157565,
    "name": "Le Benevy shuttle stop",
@@ -370,6 +385,7 @@
   {
    "id": "shuttle-lesgets-le-bouchet",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.654941,
    "lat": 46.152287,
    "name": "Le Bouchet shuttle stop",
@@ -390,6 +406,7 @@
   {
    "id": "shuttle-lesgets-le-bouquetin",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.672972,
    "lat": 46.171031,
    "name": "Le Bouquetin shuttle stop",
@@ -413,6 +430,7 @@
   {
    "id": "shuttle-lesgets-le-char-rond",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.670462,
    "lat": 46.150672,
    "name": "Le Char Rond shuttle stop",
@@ -432,6 +450,7 @@
   {
    "id": "shuttle-lesgets-le-chateau",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.671725,
    "lat": 46.159504,
    "name": "Le Château shuttle stop",
@@ -454,6 +473,7 @@
   {
    "id": "shuttle-lesgets-le-cry",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.672049,
    "lat": 46.170863,
    "name": "Le Cry shuttle stop",
@@ -477,6 +497,7 @@
   {
    "id": "shuttle-lesgets-le-golf",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.687884,
    "lat": 46.15576,
    "name": "Le Golf shuttle stop",
@@ -498,6 +519,7 @@
   {
    "id": "shuttle-lesgets-le-gros-fayard",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.650631,
    "lat": 46.146793,
    "name": "Le Gros Fayard shuttle stop",
@@ -523,6 +545,7 @@
   {
    "id": "shuttle-lesgets-le-labrador",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.667646,
    "lat": 46.15311,
    "name": "Le Labrador shuttle stop",
@@ -544,6 +567,7 @@
   {
    "id": "shuttle-lesgets-le-lac-ecoles",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.670623,
    "lat": 46.152393,
    "name": "Le Lac - Ecoles shuttle stop",
@@ -563,6 +587,7 @@
   {
    "id": "shuttle-lesgets-le-lavay",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.672097,
    "lat": 46.168854,
    "name": "Le Lavay shuttle stop",
@@ -586,6 +611,7 @@
   {
    "id": "shuttle-lesgets-le-lery",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.664791,
    "lat": 46.154708,
    "name": "Le Léry shuttle stop",
@@ -618,6 +644,7 @@
   {
    "id": "shuttle-lesgets-le-nant",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.676459,
    "lat": 46.16671,
    "name": "Le Nant shuttle stop",
@@ -639,6 +666,7 @@
   {
    "id": "shuttle-lesgets-le-plan-bodit",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.673181,
    "lat": 46.178426,
    "name": "Le Plan Bodit shuttle stop",
@@ -659,6 +687,7 @@
   {
    "id": "shuttle-lesgets-le-plan-des-chenus",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.675603,
    "lat": 46.160903,
    "name": "Le Plan des Chenus shuttle stop",
@@ -681,6 +710,7 @@
   {
    "id": "shuttle-lesgets-le-plan-fert",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.678681,
    "lat": 46.159034,
    "name": "Le Plan Fert shuttle stop",
@@ -703,6 +733,7 @@
   {
    "id": "shuttle-lesgets-le-pont-des-nants",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.653032,
    "lat": 46.152194,
    "name": "Le Pont des Nants shuttle stop",
@@ -723,6 +754,7 @@
   {
    "id": "shuttle-lesgets-le-rocher",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.662684,
    "lat": 46.156528,
    "name": "Le Rocher shuttle stop, Les Gets",
@@ -743,6 +775,7 @@
   {
    "id": "shuttle-lesgets-le-tour",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.650117,
    "lat": 46.14463,
    "name": "Le Tour shuttle stop",
@@ -764,6 +797,7 @@
   {
    "id": "shuttle-lesgets-les-clos",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.661781,
    "lat": 46.15438,
    "name": "Les Clos shuttle stop",
@@ -793,6 +827,7 @@
   {
    "id": "shuttle-lesgets-les-cornuts",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.646222,
    "lat": 46.149079,
    "name": "Les Cornuts shuttle stop",
@@ -813,6 +848,7 @@
   {
    "id": "shuttle-lesgets-les-crettets",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.668043,
    "lat": 46.161918,
    "name": "Les Crettets shuttle stop",
@@ -836,6 +872,7 @@
   {
    "id": "shuttle-lesgets-les-folliets",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.683443,
    "lat": 46.159517,
    "name": "Les Folliets shuttle stop",
@@ -857,6 +894,7 @@
   {
    "id": "shuttle-lesgets-les-grains-d-or",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.666538,
    "lat": 46.159625,
    "name": "Les Grains d'Or shuttle stop",
@@ -880,6 +918,7 @@
   {
    "id": "shuttle-lesgets-les-granges",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.657066,
    "lat": 46.152507,
    "name": "Les Granges shuttle stop, Les Gets",
@@ -901,6 +940,7 @@
   {
    "id": "shuttle-lesgets-les-hotelieres",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.661486,
    "lat": 46.15281,
    "name": "Les Hôtelières shuttle stop",
@@ -931,6 +971,7 @@
   {
    "id": "shuttle-lesgets-les-metrallins",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.670495,
    "lat": 46.16575,
    "name": "Les Métrallins shuttle stop",
@@ -954,6 +995,7 @@
   {
    "id": "shuttle-lesgets-les-periades",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.648584,
    "lat": 46.149983,
    "name": "Les Périades shuttle stop",
@@ -974,6 +1016,7 @@
   {
    "id": "shuttle-lesgets-les-perrieres",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.656088,
    "lat": 46.148773,
    "name": "Les Perrières shuttle stop",
@@ -992,6 +1035,7 @@
   {
    "id": "shuttle-lesgets-les-pesses",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.660632,
    "lat": 46.151776,
    "name": "Les Pesses shuttle stop",
@@ -1010,6 +1054,7 @@
   {
    "id": "shuttle-lesgets-les-plans",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.653161,
    "lat": 46.146291,
    "name": "Les Plans shuttle stop",
@@ -1028,6 +1073,7 @@
   {
    "id": "shuttle-lesgets-les-puthays",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.664868,
    "lat": 46.149621,
    "name": "Les Puthays shuttle stop",
@@ -1050,6 +1096,7 @@
   {
    "id": "shuttle-lesgets-magy",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.635881,
    "lat": 46.144191,
    "name": "Magy shuttle stop",
@@ -1071,6 +1118,7 @@
   {
    "id": "shuttle-lesgets-moudon",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.642611,
    "lat": 46.144205,
    "name": "Moudon shuttle stop",
@@ -1096,6 +1144,7 @@
   {
    "id": "shuttle-lesgets-musee",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.672534,
    "lat": 46.16107,
    "name": "Musée shuttle stop",
@@ -1129,6 +1178,7 @@
   {
    "id": "shuttle-lesgets-parking-des-plans",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.654816,
    "lat": 46.14707,
    "name": "Parking des Plans shuttle stop",
@@ -1150,6 +1200,7 @@
   {
    "id": "shuttle-lesgets-parking-perrieres",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.656625,
    "lat": 46.149522,
    "name": "Parking Perrières shuttle stop",
@@ -1182,6 +1233,7 @@
   {
    "id": "shuttle-lesgets-pont-arpettaz",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.667723,
    "lat": 46.151009,
    "name": "Pont Arpettaz shuttle stop",
@@ -1203,6 +1255,7 @@
   {
    "id": "shuttle-lesgets-route-de-gibannaz",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.673828,
    "lat": 46.158539,
    "name": "Route de Gibannaz shuttle stop",
@@ -1225,6 +1278,7 @@
   {
    "id": "shuttle-lesgets-sommet-des-chavannes",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.686207,
    "lat": 46.150021,
    "name": "Sommet des Chavannes shuttle stop",
@@ -1245,6 +1299,7 @@
   {
    "id": "shuttle-lesgets-tc-chavannes",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.668379,
    "lat": 46.157101,
    "name": "TC Chavannes shuttle stop",
@@ -1280,6 +1335,7 @@
   {
    "id": "shuttle-lesgets-tc-mont-chery",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.66944,
    "lat": 46.160562,
    "name": "TC Mont-Chéry shuttle stop",
@@ -1315,6 +1371,7 @@
   {
    "id": "shuttle-lesgets-tennis",
    "network": "Les Gets Bus",
+   "net": "lesgets",
    "lon": 6.674758,
    "lat": 46.1642,
    "name": "Tennis shuttle stop",
@@ -1336,6 +1393,7 @@
   {
    "id": "shuttle-montriond-ardent",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.761468,
    "lat": 46.21424,
    "name": "Ardent shuttle stop",
@@ -1357,6 +1415,7 @@
   {
    "id": "shuttle-montriond-bout-du-lac",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.735172,
    "lat": 46.210902,
    "name": "Bout du Lac shuttle stop",
@@ -1382,6 +1441,7 @@
   {
    "id": "shuttle-montriond-cascade-d-ardent",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.755346,
    "lat": 46.21494,
    "name": "Cascade d'Ardent shuttle stop",
@@ -1407,6 +1467,7 @@
   {
    "id": "shuttle-montriond-chez-les-neuraz",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.700839,
    "lat": 46.189907,
    "name": "Chez les Neuraz shuttle stop",
@@ -1429,6 +1490,7 @@
   {
    "id": "shuttle-montriond-cimetiere",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.696988,
    "lat": 46.19387,
    "name": "Cimetière shuttle stop",
@@ -1447,6 +1509,7 @@
   {
    "id": "shuttle-montriond-l-ele",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.699104,
    "lat": 46.191873,
    "name": "L'Elé shuttle stop",
@@ -1469,6 +1532,7 @@
   {
    "id": "shuttle-montriond-la-ranche",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.696261,
    "lat": 46.199928,
    "name": "La Ranche shuttle stop",
@@ -1491,6 +1555,7 @@
   {
    "id": "shuttle-montriond-lac-de-montriond",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.720912,
    "lat": 46.20986,
    "name": "Lac de Montriond shuttle stop",
@@ -1516,6 +1581,7 @@
   {
    "id": "shuttle-montriond-lavanchy",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.708286,
    "lat": 46.205555,
    "name": "Lavanchy shuttle stop",
@@ -1536,6 +1602,7 @@
   {
    "id": "shuttle-montriond-le-cret",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.694988,
    "lat": 46.202425,
    "name": "Le Crêt shuttle stop, Montriond",
@@ -1556,6 +1623,7 @@
   {
    "id": "shuttle-montriond-le-pas",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.697912,
    "lat": 46.203553,
    "name": "Le Pas shuttle stop",
@@ -1576,6 +1644,7 @@
   {
    "id": "shuttle-montriond-le-pre",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.689217,
    "lat": 46.200129,
    "name": "Le Pré shuttle stop",
@@ -1596,6 +1665,7 @@
   {
    "id": "shuttle-montriond-les-granges",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.689738,
    "lat": 46.20147,
    "name": "Les Granges shuttle stop, Montriond",
@@ -1616,6 +1686,7 @@
   {
    "id": "shuttle-montriond-mairie",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.694424,
    "lat": 46.19677,
    "name": "Mairie shuttle stop, Montriond",
@@ -1641,6 +1712,7 @@
   {
    "id": "shuttle-montriond-rond-point-des-plagnettes",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.682769,
    "lat": 46.20215,
    "name": "Rond point des Plagnettes shuttle stop",
@@ -1660,6 +1732,7 @@
   {
    "id": "shuttle-morzine-bois-de-la-croix",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.710862,
    "lat": 46.184873,
    "name": "Bois de la Croix shuttle stop",
@@ -1681,6 +1754,7 @@
   {
    "id": "shuttle-morzine-bois-des-mernaies",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.719709,
    "lat": 46.164816,
    "name": "Bois des Mernaies shuttle stop",
@@ -1700,6 +1774,7 @@
   {
    "id": "shuttle-morzine-caserne-pompiers",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.706451,
    "lat": 46.183269,
    "name": "Caserne Pompiers shuttle stop",
@@ -1719,6 +1794,7 @@
   {
    "id": "shuttle-morzine-chanterey",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.707663,
    "lat": 46.173705,
    "name": "Chanterey shuttle stop",
@@ -1740,6 +1816,7 @@
   {
    "id": "shuttle-morzine-chapelle-du-pied-de-la-plagne",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.689157,
    "lat": 46.19427,
    "name": "Chapelle du Pied de la Plagne shuttle stop",
@@ -1760,6 +1837,7 @@
   {
    "id": "shuttle-morzine-croix-du-milieu",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.710627,
    "lat": 46.183993,
    "name": "Croix du Milieu shuttle stop",
@@ -1781,6 +1859,7 @@
   {
    "id": "shuttle-morzine-ecole",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.708683,
    "lat": 46.179687,
    "name": "École shuttle stop",
@@ -1803,6 +1882,7 @@
   {
    "id": "shuttle-morzine-l-erigne",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.752045,
    "lat": 46.149793,
    "name": "L'Erigné shuttle stop",
@@ -1822,6 +1902,7 @@
   {
    "id": "shuttle-morzine-l-erigne-du-bas",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.748988,
    "lat": 46.150706,
    "name": "L'Erigné du bas shuttle stop",
@@ -1841,6 +1922,7 @@
   {
    "id": "shuttle-morzine-la-boucherie",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.72297,
    "lat": 46.162416,
    "name": "La Boucherie shuttle stop",
@@ -1860,6 +1942,7 @@
   {
    "id": "shuttle-morzine-la-combe-humbert",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.69583,
    "lat": 46.183746,
    "name": "La Combe Humbert shuttle stop",
@@ -1880,6 +1963,7 @@
   {
    "id": "shuttle-morzine-la-mernaz",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.713011,
    "lat": 46.170592,
    "name": "La Mernaz shuttle stop",
@@ -1901,6 +1985,7 @@
   {
    "id": "shuttle-morzine-la-mernaz-d-en-haut",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.71737,
    "lat": 46.166447,
    "name": "La Mernaz d'en Haut shuttle stop",
@@ -1920,6 +2005,7 @@
   {
    "id": "shuttle-morzine-la-mouille",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.731088,
    "lat": 46.157837,
    "name": "La Mouille shuttle stop",
@@ -1939,6 +2025,7 @@
   {
    "id": "shuttle-morzine-la-muraille",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.697601,
    "lat": 46.185966,
    "name": "La Muraille shuttle stop",
@@ -1959,6 +2046,7 @@
   {
    "id": "shuttle-morzine-la-passerelle",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.705355,
    "lat": 46.184632,
    "name": "La Passerelle shuttle stop",
@@ -1981,6 +2069,7 @@
   {
    "id": "shuttle-morzine-la-salle",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.709809,
    "lat": 46.180847,
    "name": "La Salle shuttle stop",
@@ -1999,6 +2088,7 @@
   {
    "id": "shuttle-morzine-le-chargeau",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.741262,
    "lat": 46.151562,
    "name": "Le Chargeau shuttle stop",
@@ -2018,6 +2108,7 @@
   {
    "id": "shuttle-morzine-le-cret",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.726284,
    "lat": 46.160544,
    "name": "Le Crêt shuttle stop, Morzine",
@@ -2037,6 +2128,7 @@
   {
    "id": "shuttle-morzine-le-haut-de-la-croix",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.712962,
    "lat": 46.183853,
    "name": "Le Haut de la Croix shuttle stop",
@@ -2056,6 +2148,7 @@
   {
    "id": "shuttle-morzine-le-pied-de-la-croix",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.709777,
    "lat": 46.183894,
    "name": "Le Pied de la Croix shuttle stop",
@@ -2077,6 +2170,7 @@
   {
    "id": "shuttle-morzine-le-pleney",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.702179,
    "lat": 46.180491,
    "name": "Le Pleney shuttle stop",
@@ -2105,6 +2199,7 @@
   {
    "id": "shuttle-morzine-le-rocher",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.708273,
    "lat": 46.164924,
    "name": "Le Rocher shuttle stop, Morzine",
@@ -2125,6 +2220,7 @@
   {
    "id": "shuttle-morzine-le-savoie",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.690421,
    "lat": 46.189348,
    "name": "Le Savoie shuttle stop",
@@ -2145,6 +2241,7 @@
   {
    "id": "shuttle-morzine-les-allamands",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.735152,
    "lat": 46.155257,
    "name": "Les Allamands shuttle stop",
@@ -2164,6 +2261,7 @@
   {
    "id": "shuttle-morzine-les-avinieres",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.737805,
    "lat": 46.187225,
    "name": "Les Avinières shuttle stop",
@@ -2187,6 +2285,7 @@
   {
    "id": "shuttle-morzine-les-bois-venants",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.704008,
    "lat": 46.186283,
    "name": "Les Bois Venants shuttle stop",
@@ -2212,6 +2311,7 @@
   {
    "id": "shuttle-morzine-les-combes",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.689172,
    "lat": 46.192335,
    "name": "Les Combes shuttle stop",
@@ -2232,6 +2332,7 @@
   {
    "id": "shuttle-morzine-les-crets",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.731223,
    "lat": 46.184176,
    "name": "Les Crêts shuttle stop",
@@ -2255,6 +2356,7 @@
   {
    "id": "shuttle-morzine-les-encoches",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.706029,
    "lat": 46.184817,
    "name": "Les Encoches shuttle stop",
@@ -2273,6 +2375,7 @@
   {
    "id": "shuttle-morzine-les-floralies",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.707545,
    "lat": 46.181738,
    "name": "Les Floralies shuttle stop",
@@ -2292,6 +2395,7 @@
   {
    "id": "shuttle-morzine-les-granges",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.686717,
    "lat": 46.192488,
    "name": "Les Granges shuttle stop, Morzine",
@@ -2312,6 +2416,7 @@
   {
    "id": "shuttle-morzine-les-grangettes",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.707406,
    "lat": 46.171031,
    "name": "Les Grangettes shuttle stop",
@@ -2333,6 +2438,7 @@
   {
    "id": "shuttle-morzine-les-lans",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.747075,
    "lat": 46.189408,
    "name": "Les Lans shuttle stop",
@@ -2356,6 +2462,7 @@
   {
    "id": "shuttle-morzine-les-nants",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.708179,
    "lat": 46.175514,
    "name": "Les Nants shuttle stop",
@@ -2377,6 +2484,7 @@
   {
    "id": "shuttle-morzine-les-prodains",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.756011,
    "lat": 46.189183,
    "name": "Les Prodains shuttle stop",
@@ -2397,6 +2505,7 @@
   {
    "id": "shuttle-morzine-les-prodains-d-en-bas",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.7529,
    "lat": 46.18974,
    "name": "Les Prodains d'en bas shuttle stop",
@@ -2420,6 +2529,7 @@
   {
    "id": "shuttle-morzine-les-udrezants",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.716201,
    "lat": 46.181008,
    "name": "Les Udrezants shuttle stop",
@@ -2438,6 +2548,7 @@
   {
    "id": "shuttle-morzine-les-udrezants-d-en-haut",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.716172,
    "lat": 46.181882,
    "name": "Les Udrezants d'en Haut shuttle stop",
@@ -2456,6 +2567,7 @@
   {
    "id": "shuttle-morzine-mairie",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.708934,
    "lat": 46.178642,
    "name": "Mairie shuttle stop, Morzine",
@@ -2486,6 +2598,7 @@
   {
    "id": "shuttle-morzine-maison-medicale",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.695369,
    "lat": 46.187493,
    "name": "Maison Médicale shuttle stop",
@@ -2506,6 +2619,7 @@
   {
    "id": "shuttle-morzine-mas-d-embel",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.709131,
    "lat": 46.181449,
    "name": "Mas d'Embel shuttle stop",
@@ -2524,6 +2638,7 @@
   {
    "id": "shuttle-morzine-mas-metout",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.708956,
    "lat": 46.182909,
    "name": "Mas Metout shuttle stop",
@@ -2542,6 +2657,7 @@
   {
    "id": "shuttle-morzine-mas-montant",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.707072,
    "lat": 46.183425,
    "name": "Mas Montant shuttle stop",
@@ -2560,6 +2676,7 @@
   {
    "id": "shuttle-morzine-meuniers-bas",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.724058,
    "lat": 46.181727,
    "name": "Meuniers Bas shuttle stop",
@@ -2583,6 +2700,7 @@
   {
    "id": "shuttle-morzine-meuniers-haut",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.726849,
    "lat": 46.182119,
    "name": "Meuniers Haut shuttle stop",
@@ -2606,6 +2724,7 @@
   {
    "id": "shuttle-morzine-morzine-1000",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.691896,
    "lat": 46.192264,
    "name": "Morzine 1000 shuttle stop",
@@ -2626,6 +2745,7 @@
   {
    "id": "shuttle-morzine-nantegue",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.693701,
    "lat": 46.188776,
    "name": "Nantégué shuttle stop",
@@ -2646,6 +2766,7 @@
   {
    "id": "shuttle-morzine-office-de-tourisme",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.704112,
    "lat": 46.181483,
    "name": "Office de tourisme shuttle stop",
@@ -2674,6 +2795,7 @@
   {
    "id": "shuttle-morzine-parking-de-nyon",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.716131,
    "lat": 46.166213,
    "name": "Parking de Nyon shuttle stop",
@@ -2695,6 +2817,7 @@
   {
    "id": "shuttle-morzine-pont-aux-filles",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.712681,
    "lat": 46.179863,
    "name": "Pont aux Filles shuttle stop",
@@ -2713,6 +2836,7 @@
   {
    "id": "shuttle-morzine-pont-de-la-ratte",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.71485,
    "lat": 46.18032,
    "name": "Pont de la Ratte shuttle stop",
@@ -2731,6 +2855,7 @@
   {
    "id": "shuttle-morzine-pont-des-meuniers",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.719593,
    "lat": 46.181301,
    "name": "Pont des Meuniers shuttle stop",
@@ -2761,6 +2886,7 @@
   {
    "id": "shuttle-morzine-puthey-du-bas",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.710826,
    "lat": 46.178063,
    "name": "Puthey du Bas shuttle stop",
@@ -2784,6 +2910,7 @@
   {
    "id": "shuttle-morzine-puthey-du-haut",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.718634,
    "lat": 46.180775,
    "name": "Puthey du Haut shuttle stop",
@@ -2807,6 +2934,7 @@
   {
    "id": "shuttle-morzine-puthey-du-milieu",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.713268,
    "lat": 46.17895,
    "name": "Puthey du Milieu shuttle stop",
@@ -2830,6 +2958,7 @@
   {
    "id": "shuttle-morzine-rond-point-de-la-couttetaz",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.706594,
    "lat": 46.177573,
    "name": "Rond point de la Couttetaz shuttle stop",
@@ -2861,6 +2990,7 @@
   {
    "id": "shuttle-morzine-rond-point-de-la-mouille-au-clerc",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.710064,
    "lat": 46.176099,
    "name": "Rond point de la Mouille au Clerc shuttle stop",
@@ -2899,6 +3029,7 @@
   {
    "id": "shuttle-morzine-rond-point-de-la-passerelle",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.702229,
    "lat": 46.182751,
    "name": "Rond point de la Passerelle shuttle stop",
@@ -2927,6 +3058,7 @@
   {
    "id": "shuttle-morzine-rond-point-du-pied-de-la-plagne",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.687116,
    "lat": 46.194789,
    "name": "Rond point du Pied de la Plagne shuttle stop",
@@ -2947,6 +3079,7 @@
   {
    "id": "shuttle-morzine-seraussaix",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.711938,
    "lat": 46.181921,
    "name": "Seraussaix shuttle stop",
@@ -2965,6 +3098,7 @@
   {
    "id": "shuttle-morzine-telepherique-de-nyon",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.715082,
    "lat": 46.167932,
    "name": "Téléphérique de Nyon shuttle stop",
@@ -2986,6 +3120,7 @@
   {
    "id": "shuttle-morzine-villaz-merlin",
    "network": "Morzine shuttles",
+   "net": "morzine",
    "lon": 6.700327,
    "lat": 46.184071,
    "name": "Villaz Merlin shuttle stop",

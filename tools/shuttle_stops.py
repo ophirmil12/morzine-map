@@ -9,7 +9,7 @@ The layer is on when the map opens. Writes data_src/shuttles.json: one entry per
 that holds the timetable from the build day to the end of the season. tools/fetch_site_data.py
 adds those stops to site/data/. Stops on both sides of a road become one stop.
 Also writes data_src/shuttle_routes.json: the path of each line (from the feeds' shapes.txt), simplified,
-in the line's colour. Each stop lists the routes whose buses call at it ("routes"), and the map draws
+in the line's colour, and each trip's line and heading (the live times name only the trip). Each stop lists the routes whose buses call at it ("routes"), and the map draws
 them when the stop is selected.
 
     python tools/shuttle_stops.py            (uses cache/gtfs/ when it is there)
@@ -186,6 +186,7 @@ def build(key, refresh, start):
 
     # Departures per GTFS stop: (line, heading) -> date -> [minutes]
     deps = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(list)))
+    trips = {}   # trip_id -> (line, heading, colour), for the live times (the live feed names only the trip)
     used = collections.defaultdict(set)   # (route_id, shape_id) -> GTFS stops its counted trips call at
     for t in g["trips"]:
         if t["route_id"] in net["skip_routes"] or not days.get(t["service_id"]):
@@ -199,6 +200,7 @@ def build(key, refresh, start):
             heading = f"loop via {net['via'][line]}" if line in net["via"] else "loop"
         else:
             heading = f"to {last}"
+        trips[t["trip_id"]] = (line, heading, colour(route_info[t["route_id"]].get("route_color")))
         for r in seq[:-1]:   # the last stop is where the bus arrives, not a departure
             for d in days[t["service_id"]]:
                 deps[r["stop_id"]][(line, heading)][d].append(hm(r["departure_time"] or r["arrival_time"]))
@@ -278,7 +280,7 @@ def build(key, refresh, start):
             parts.append(title + "\n" + "\n".join(body))
         ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
         slug = re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
-        out.append({"id": f"shuttle-{key}-{slug}", "network": net["label"], "lon": round(lon, 6),
+        out.append({"id": f"shuttle-{key}-{slug}", "network": net["label"], "net": key, "lon": round(lon, 6),
                     "lat": round(lat, 6), "name": f"{name} shuttle stop", "village": village, "lines": lines,
                     "description": "\n\n".join(parts), "gtfs_stops": sorted(grp["ids"]),
                     "routes": sorted(set().union(*(stop_routes[i] for i in grp["ids"])), key=rank.get)})
@@ -292,15 +294,15 @@ def build(key, refresh, start):
         seen[s["id"]] += 1
         if seen[s["id"]] > 1:
             s["id"] += f"-{seen[s['id']]}"
-    return out, routes
+    return out, routes, trips
 
 
 def main():
     refresh = "--refresh" in sys.argv
     today = datetime.date.today()
-    stops, routes = [], []
+    stops, routes, trips = [], [], {}
     for key in NETWORKS:
-        st, rt = build(key, refresh, today)
+        st, rt, trips[key] = build(key, refresh, today)
         stops += st
         routes += rt
     names = collections.Counter(s["name"] for s in stops)
@@ -325,8 +327,9 @@ def main():
     with open(ROUTES_OUT, "w", encoding="utf-8") as fh:
         json.dump({"about": "Shuttle route lines, made by tools/shuttle_stops.py from the networks' GTFS shapes. "
                             f"One per line and path used by the timetables, simplified to {SIMPLIFY_M} m. "
-                            "Stops in shuttles.json list their route keys.",
-                   "built": today.isoformat(), "routes": routes}, fh, ensure_ascii=False, separators=(",", ":"))
+                            "Stops in shuttles.json list their route keys. trips: each network's trip ids with "
+                            "their line, heading and colour, for the live times.",
+                   "built": today.isoformat(), "routes": routes, "trips": trips}, fh, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(routes)} routes written to {os.path.relpath(ROUTES_OUT, ROOT)}")
 
 

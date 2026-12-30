@@ -772,6 +772,7 @@
     if (id === shuttleShown || !map.getSource('shuttle-routes')) return;
     shuttleShown = id;
     linesEl.hidden = true;
+    liveBus(null);
     if (!id) { map.getSource('shuttle-routes').setData(emptyFC()); return; }
     if (!shuttleData) {
       shuttleData = fetch('data/shuttle_routes.json').then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); });
@@ -785,12 +786,70 @@
       map.getSource('shuttle-routes').setData({ type: 'FeatureCollection', features: features.slice().reverse() });
       const lines = new Map();
       for (const f of features) lines.set(f.properties.line, f.properties.color);
-      linesEl.innerHTML = `<span class="lbl">${esc(t('detail.routesOnMap'))}</span>` + [...lines].map(([name, color]) => {
-        const c = parseInt(color.slice(1), 16), lum = 0.299 * (c >> 16) + 0.587 * ((c >> 8) & 255) + 0.114 * (c & 255);
-        return `<span class="lb" style="background:${color};color:${lum > 160 ? '#15202b' : '#fff'}">${esc(name[0].toUpperCase() + name.slice(1))}</span>`;
-      }).join('');
+      linesEl.innerHTML = `<span class="lbl">${esc(t('detail.routesOnMap'))}</span>` + [...lines].map(([name, color]) => lineBadge(name, color)).join('');
       linesEl.hidden = !lines.size;
+      liveBus(id, d);
     }).catch(() => { if (shuttleShown === id) shuttleShown = null; });
+  }
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  function lineBadge(name, color) {
+    const c = parseInt(color.slice(1), 16), lum = 0.299 * (c >> 16) + 0.587 * ((c >> 8) & 255) + 0.114 * (c & 255);
+    return `<span class="lb" style="background:${color};color:${lum > 160 ? '#15202b' : '#fff'}">${esc(cap(name))}</span>`;
+  }
+
+  // Live shuttle times. While a stop's card is open and the page is visible, the location Worker
+  // (/bus, server/live-location/worker.js) is asked once, then every 30 s. It passes on the networks'
+  // live feed, which only has buses already on their trip, so the timetable stays in the card. When the
+  // Worker or the feed cannot be reached, the box stays hidden.
+  const BUS_API = (() => {
+    const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+    const dev = local && new URLSearchParams(location.search).get('shareapi');   // the local stand-in server
+    return dev ? dev.replace(/\/pos$/, '/bus') : 'https://morzine-live.ophirmil1234.workers.dev/bus';
+  })();
+  const BUS_EVERY_MS = 30 * 1000;
+  const busEl = document.getElementById('dBus');
+  let busStop = null, busData = null, busTimer = 0, busBusy = false;
+  function liveBus(id, d) {   // liveBus(null) stops
+    clearTimeout(busTimer); busTimer = 0;
+    busStop = id && d.live && d.live[id] ? id : null;
+    busData = busStop ? d : null;
+    busEl.hidden = true; busEl.innerHTML = '';
+    if (busStop) pollBus();
+  }
+  async function pollBus() {
+    const id = busStop, d = busData;
+    if (!id || busBusy || document.hidden) return;
+    busBusy = true;
+    const [net, stops] = d.live[id];
+    const ctl = new AbortController(), timeout = setTimeout(() => ctl.abort(), 8000);
+    let j = null;
+    try {
+      const r = await fetch(`${BUS_API}?net=${net}&stops=${encodeURIComponent(stops.join(','))}`, { signal: ctl.signal });
+      if (r.ok) j = await r.json();
+    } catch (e) { /* offline or Worker not reachable */ }
+    finally { clearTimeout(timeout); busBusy = false; }
+    if (busStop !== id) return;   // the card closed or another stop opened meanwhile
+    renderBus(d, net, j);
+    if (!document.hidden) busTimer = setTimeout(pollBus, BUS_EVERY_MS);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { clearTimeout(busTimer); busTimer = 0; }
+    else if (busStop && !busTimer) pollBus();
+  });
+  function renderBus(d, net, j) {
+    const rows = [], seen = new Set(), trips = d.trips[net] || {};
+    for (const x of (j && j.deps) || []) {
+      const h = d.heads[trips[x.trip]];
+      if (!h || seen.has(x.trip)) continue;   // a trip at two of the stop's sides: its first time only
+      seen.add(x.trip);
+      rows.push({ line: h[0], heading: h[1], color: h[2], min: Math.max(0, Math.round((x.t - j.now) / 60)) });
+      if (rows.length === 5) break;
+    }
+    busEl.innerHTML = rows.length ? `<p class="lbl"><i></i>${esc(t('detail.busLive'))}</p><ul>` + rows.map((r) =>
+      `<li>${lineBadge(r.line, r.color)}<span class="hd">${esc(cap(r.heading))}</span>` +
+      `<span class="min">${esc(r.min ? t('detail.busMin', { n: r.min }) : t('detail.busNow'))}</span></li>`).join('') +
+      `</ul><p class="note">${esc(t('detail.busNote'))}</p>` : '';
+    busEl.hidden = !rows.length;
   }
 
   // ------------------------------------------------------------------ map events

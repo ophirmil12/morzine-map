@@ -5,7 +5,7 @@ Same API and rules, positions kept in memory (a dict shaped like the "pos" table
 Then open http://127.0.0.1:8000/?shareapi=http://127.0.0.1:8787/pos
 Admin page for testing, WITHOUT the login: http://127.0.0.1:8787/admin
 """
-import hashlib, json, re, sys, time, uuid
+import hashlib, json, re, sys, time, urllib.parse, urllib.request, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 KEEP_MS, MIN_GAP_MS, MAX_OTHERS, SHOW_MS = 2 * 24 * 3600 * 1000, 20 * 1000, 300, 14 * 3600 * 1000
@@ -18,6 +18,8 @@ SETTINGS = {"sharing_off": False}
 PLACES = {"house-1": {"id": "house-1", "name": "House", "emoji": "🏠", "color": "#B45309",
                       "description": "The chalet is in Les Gets. This spot is approximate until we have the exact address.",
                       "lat": 46.152177, "lon": 6.65449, "updated": 0}}
+BUS_GROUPS = {"morzine": "skibus_morzine-avoriaz", "lesgets": "les-gets"}
+BUS_FEEDS = {}   # net -> (time, stop id -> [(trip, t)]), kept 20 s like the Worker
 ROOT = __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 
 
@@ -59,6 +61,36 @@ def handle(body):
     return 200, {"sharing": True, "others": others, "outside": outside}
 
 
+def bus(query):
+    """GET /bus?net=...&stops=...: the next buses at these stops from Pysae's live feed, like the Worker."""
+    q = urllib.parse.parse_qs(query)
+    net = (q.get("net") or [""])[0]
+    stops = [s for s in (q.get("stops") or [""])[0].split(",") if re.fullmatch(r"[\w .:-]{1,40}", s)][:12]
+    if net not in BUS_GROUPS or not stops:
+        return 400, {"error": "bad request"}
+    now = int(time.time())
+    if net not in BUS_FEEDS or time.time() - BUS_FEEDS[net][0] > 20:
+        url = f"https://api.pysae.com/api/v4/groups/{BUS_GROUPS[net]}/gtfs-rt/trip-update?format=plaintext"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "morzine-map"}), timeout=15) as r:
+                feed = json.load(r)
+        except Exception:
+            return 502, {"now": now, "deps": [], "error": "feed"}
+        by_stop = {}
+        for e in feed.get("entity", []):
+            tu = e.get("tripUpdate") or {}
+            if not tu.get("trip") or tu["trip"].get("scheduleRelationship") == "CANCELED":
+                continue
+            for u in tu.get("stopTimeUpdate", []):
+                t = int((u.get("departure") or {}).get("time") or (u.get("arrival") or {}).get("time") or 0)
+                if t and u.get("stopId") and u.get("scheduleRelationship") != "SKIPPED":
+                    by_stop.setdefault(u["stopId"], []).append((tu["trip"]["tripId"], t))
+        BUS_FEEDS[net] = (time.time(), by_stop)
+    deps = sorted(({"trip": trip, "stop": s, "t": t} for s in stops for trip, t in BUS_FEEDS[net][1].get(s, [])
+                   if now - 30 <= t <= now + 90 * 60), key=lambda d: d["t"])
+    return 200, {"now": now, "deps": deps[:20]}
+
+
 class Handler(BaseHTTPRequestHandler):
     def cors(self):
         origin = self.headers.get("Origin", "")
@@ -79,6 +111,8 @@ class Handler(BaseHTTPRequestHandler):
         path, _, query = self.path.partition("?")
         if path == "/places":
             return self.send_json(200, {"places": sorted(PLACES.values(), key=lambda p: p["name"])})
+        if path == "/bus":
+            return self.send_json(*bus(query))
         if path == "/admin":   # the admin page, WITHOUT the Cloudflare Access login (local testing only)
             page = open(__import__("os").path.join(ROOT, "server", "live-location", "admin", "page.html"), encoding="utf-8").read()
             page = page.replace("fetch(path", "fetch('/admin' + path")   # API lives under /admin/api here

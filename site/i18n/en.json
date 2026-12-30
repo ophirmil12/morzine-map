@@ -42,7 +42,11 @@
     "type": "Type",
     "season": "Open in",
     "length": "Length",
-    "routesOnMap": "Bus lines on the map"
+    "routesOnMap": "Bus lines on the map",
+    "busLive": "Next buses, live",
+    "busNow": "now",
+    "busMin": "{n} min",
+    "busNote": "Times come from the buses' trackers and can change. Buses that have not set off yet are only in the timetable below."
   },
   "map": {
     "3d": "3D",

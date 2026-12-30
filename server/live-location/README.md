@@ -32,9 +32,18 @@ Deployed at `https://morzine-live.ophirmil1234.workers.dev/pos`, database `morzi
 - **Emergency record (`track` table).** It keeps every position from the last 2 hours, and one position per 20 minutes for 2 days. Older positions are deleted. Nobody can see this record in the app. See EMERGENCY.md.
 - **Outside the ski area.** Positions outside the ski area are never stored. No IP addresses are stored.
 
+## Live shuttle times (`GET /bus`)
+
+The same Worker passes on the free shuttles' live feeds (Pysae, GTFS-RT), because Pysae does not let a
+web page read them directly. `GET /bus?net=lesgets&stops=GET_Puth,GET_Charni` (or `net=morzine`) answers
+the next buses at those stops, up to 90 minutes ahead, as `{ now, deps: [{ trip, stop, t }] }`. It needs
+no database. Each feed is kept 20 seconds, so many phones looking at stops make about 3 requests a minute
+to Pysae. The map asks only while a stop's card is open, every 30 seconds. The networks' permission to
+reuse the feed is handled by the owner.
+
 ## Free plan
 
-About 30 people with one request every 3 minutes for 14 hours comes to roughly 8,400 requests a day, plus one small places request each time someone opens the map. The free plan allows 100,000 requests a day, and 100,000 database row writes a day.
+About 30 people with one request every 3 minutes for 14 hours comes to roughly 8,400 requests a day, plus one small places request each time someone opens the map. Live shuttle times add 2 requests a minute per open stop card. The free plan allows 100,000 requests a day, and 100,000 database row writes a day.
 
 ## Admin page (`admin-worker.js`, Worker `morzine-admin`)
 

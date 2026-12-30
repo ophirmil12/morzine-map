@@ -428,6 +428,14 @@ def main():
                           "geometry": {"type": "LineString", "coordinates": r["coords"]}} for r in sr["routes"]],
             "stops": {e["id"]: e["routes"] for e in sh["stops"] if e.get("routes")},
         }
+        # Live times (site/js/app.js asks the location Worker's /bus): each stop's network and GTFS stop
+        # ids, and each trip's [line, heading, colour] as an index into "heads".
+        heads = sorted({tuple(v) for per in sr.get("trips", {}).values() for v in per.values()})
+        idx = {h: i for i, h in enumerate(heads)}
+        shuttle_routes["live"] = {e["id"]: [e["net"], e["gtfs_stops"]] for e in sh["stops"] if e.get("net")}
+        shuttle_routes["heads"] = [list(h) for h in heads]
+        shuttle_routes["trips"] = {net: {tid: idx[tuple(v)] for tid, v in per.items()}
+                                   for net, per in sr.get("trips", {}).items()}
         print("shuttle routes:", len(sr["routes"]))
 
     # Pinned places (the House and others) are not built here: they live in the location Worker's
