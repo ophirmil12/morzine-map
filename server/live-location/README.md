@@ -36,9 +36,9 @@ Deployed at `https://morzine-live.ophirmil1234.workers.dev/pos`, database `morzi
 
 The same Worker passes on the free shuttles' live feeds (Pysae, GTFS-RT), because Pysae does not let a
 web page read them directly. `GET /bus?net=lesgets&stops=GET_Puth,GET_Charni` (or `net=morzine`) answers
-the next buses at those stops, up to 90 minutes ahead, as `{ now, deps: [{ trip, stop, t }] }`. It needs
-no database. Each feed is kept 20 seconds, so many phones looking at stops make about 3 requests a minute
-to Pysae. The map asks only while a stop's card is open, every 30 seconds. The networks' permission to
+the next buses at those stops, up to 90 minutes ahead, and where the network's buses are, as
+`{ now, deps: [{ trip, stop, t }], veh: [{ trip, lat, lon, ts }] }`. It needs no database. Each feed (times and positions, per network) is kept 20 seconds, so many phones looking at
+stops make at most 6 requests a minute per network to Pysae. The map asks only while a stop's card is open, every 30 seconds. The networks' permission to
 reuse the feed is handled by the owner.
 
 ## Free plan

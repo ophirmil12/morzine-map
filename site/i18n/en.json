@@ -43,10 +43,13 @@
     "season": "Open in",
     "length": "Length",
     "routesOnMap": "Bus lines on the map",
-    "busLive": "Next buses, live",
-    "busNow": "now",
-    "busMin": "{n} min",
-    "busNote": "Times come from the buses' trackers and can change. Buses that have not set off yet are only in the timetable below."
+    "busNext": "Next buses",
+    "busTomorrow": "tomorrow {time}",
+    "busNone": "No buses stop here in the next 24 hours.",
+    "busNote": "Green times are live from the buses' trackers. Black times are from the timetable.",
+    "busLineName": "Line {line}",
+    "busAgeS": "Position from {n} s ago",
+    "busAgeM": "Position from {n} min ago"
   },
   "map": {
     "3d": "3D",

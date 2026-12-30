@@ -411,6 +411,29 @@
       paint: { 'circle-radius': 21, 'circle-color': 'rgba(255,212,0,.35)', 'circle-stroke-color': '#ffd400', 'circle-stroke-width': 3 } },
     'poi-icons');
 
+    // Live buses of the selected shuttle stop's lines (see showBuses): a rounded tag in the line's colour
+    // with the line's name, drawn once per line. On top, so a tap reaches them.
+    map.on('styleimagemissing', (e) => {
+      if (!e.id.startsWith('bus-veh-') || map.hasImage(e.id)) return;
+      const color = e.id.slice(8, 15), label = e.id.slice(16);
+      const r = Math.min(window.devicePixelRatio || 1, 2), w = label.length > 1 ? 14 + 8 * label.length : 24, h = 22;
+      const cv = document.createElement('canvas'); cv.width = w * r; cv.height = h * r;
+      const c = cv.getContext('2d'); c.scale(r, r);
+      const x0 = 1.5, y0 = 1.5, x1 = w - 1.5, y1 = h - 1.5, rad = 6;
+      c.beginPath(); c.moveTo(x0 + rad, y0); c.arcTo(x1, y0, x1, y1, rad); c.arcTo(x1, y1, x0, y1, rad);
+      c.arcTo(x0, y1, x0, y0, rad); c.arcTo(x0, y0, x1, y0, rad); c.closePath();
+      c.fillStyle = color; c.fill(); c.lineWidth = 2.4; c.strokeStyle = '#ffffff'; c.stroke();
+      const n = parseInt(color.slice(1), 16), lum = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+      c.fillStyle = lum > 160 ? '#15202b' : '#ffffff'; c.font = 'bold 12px system-ui, sans-serif';
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, w / 2, h / 2 + 0.5);
+      map.addImage(e.id, c.getImageData(0, 0, w * r, h * r), { pixelRatio: r });
+    });
+    map.addSource('shuttle-buses', { type: 'geojson', data: emptyFC() });
+    map.addLayer({ id: 'shuttle-buses', type: 'symbol', source: 'shuttle-buses',
+      layout: { 'icon-image': ['concat', 'bus-veh-', ['get', 'color'], '-', ['get', 'label']],
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 12, 0.8, 15, 1],
+        'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+
     bindMapEvents();
     keepCameraAboveGround();
     refresh();
@@ -788,7 +811,7 @@
       for (const f of features) lines.set(f.properties.line, f.properties.color);
       linesEl.innerHTML = `<span class="lbl">${esc(t('detail.routesOnMap'))}</span>` + [...lines].map(([name, color]) => lineBadge(name, color)).join('');
       linesEl.hidden = !lines.size;
-      liveBus(id, d);
+      liveBus(id, d, new Set(lines.keys()));
     }).catch(() => { if (shuttleShown === id) shuttleShown = null; });
   }
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -797,24 +820,29 @@
     return `<span class="lb" style="background:${color};color:${lum > 160 ? '#15202b' : '#fff'}">${esc(cap(name))}</span>`;
   }
 
-  // Live shuttle times. While a stop's card is open and the page is visible, the location Worker
-  // (/bus, server/live-location/worker.js) is asked once, then every 30 s. It passes on the networks'
-  // live feed, which only has buses already on their trip, so the timetable stays in the card. When the
-  // Worker or the feed cannot be reached, the box stays hidden.
+  // Next buses on a shuttle stop's card, and the buses on the map. The card lists the next departures
+  // from the timetable in shuttle_routes.json (black times), which works offline. While the card is open
+  // and the page is visible, the location Worker (/bus, server/live-location/worker.js) is asked once,
+  // then every 30 s. It passes on the networks' live feed: predicted times (green) for buses already on
+  // their trip, and where the buses are. The map shows the buses of the stop's lines. A tap on one says
+  // how old its position is. Everything goes away when the card closes.
   const BUS_API = (() => {
     const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
     const dev = local && new URLSearchParams(location.search).get('shareapi');   // the local stand-in server
     return dev ? dev.replace(/\/pos$/, '/bus') : 'https://morzine-live.ophirmil1234.workers.dev/bus';
   })();
-  const BUS_EVERY_MS = 30 * 1000;
+  const BUS_EVERY_MS = 30 * 1000, BUS_ROWS = 6;
   const busEl = document.getElementById('dBus');
-  let busStop = null, busData = null, busTimer = 0, busBusy = false;
-  function liveBus(id, d) {   // liveBus(null) stops
+  const busPopup = new maplibregl.Popup({ closeButton: false, offset: 16, maxWidth: '260px', className: 'bus-pop' });
+  let busStop = null, busData = null, busLines = null, busTimer = 0, busBusy = false, busClock = null, busOnMap = 0;
+  function liveBus(id, d, lines) {   // liveBus(null) stops
     clearTimeout(busTimer); busTimer = 0;
     busStop = id && d.live && d.live[id] ? id : null;
-    busData = busStop ? d : null;
+    busData = busStop ? d : null; busLines = lines || null;
     busEl.hidden = true; busEl.innerHTML = '';
-    if (busStop) pollBus();
+    busPopup.remove();
+    if (busOnMap && map.getSource('shuttle-buses')) { map.getSource('shuttle-buses').setData(emptyFC()); busOnMap = 0; }
+    if (busStop) { renderBus(d, null); pollBus(); }
   }
   async function pollBus() {
     const id = busStop, d = busData;
@@ -826,36 +854,93 @@
     try {
       const r = await fetch(`${BUS_API}?net=${net}&stops=${encodeURIComponent(stops.join(','))}`, { signal: ctl.signal });
       if (r.ok) j = await r.json();
-    } catch (e) { /* offline or Worker not reachable */ }
+    } catch (e) { /* offline or Worker not reachable: the timetable times stay */ }
     finally { clearTimeout(timeout); busBusy = false; }
     if (busStop !== id) return;   // the card closed or another stop opened meanwhile
-    renderBus(d, net, j);
+    renderBus(d, j);
+    if (j) showBuses(d, net, j);
     if (!document.hidden) busTimer = setTimeout(pollBus, BUS_EVERY_MS);
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { clearTimeout(busTimer); busTimer = 0; }
     else if (busStop && !busTimer) pollBus();
   });
-  function renderBus(d, net, j) {
-    const rows = [], seen = new Set(), trips = d.trips[net] || {};
-    for (const x of (j && j.deps) || []) {
-      const h = d.heads[trips[x.trip]];
-      if (!h || seen.has(x.trip)) continue;   // a trip at two of the stop's sides: its first time only
-      seen.add(x.trip);
-      rows.push({ line: h[0], heading: h[1], color: h[2], min: Math.max(0, Math.round((x.t - j.now) / 60)) });
-      if (rows.length === 5) break;
+
+  // French time: the date as YYYYMMDD and the minutes since midnight. The timetable is in French time.
+  const parisFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit',
+    day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  function paris(ms) {
+    const p = Object.fromEntries(parisFmt.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+    return { day: p.year + p.month + p.day, min: Number(p.hour) * 60 + Number(p.minute) };
+  }
+  const clock = (m) => { m = ((m % 1440) + 1440) % 1440; return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
+  const lineTitle = (l) => (l.length <= 6 ? t('detail.busLineName', { line: l }) : cap(l));
+
+  function renderBus(d, j) {
+    const [net, ids] = d.live[busStop], trips = d.trips[net] || {}, pats = d.pats[net] || [], svc = d.svc[net] || [];
+    const nowMs = Date.now(), now = paris(nowMs);
+    const days = [paris(nowMs - 864e5).day, now.day, paris(nowMs + 864e5).day];   // yesterday (after midnight), today, tomorrow
+    const idSet = new Set(ids), rows = new Map();   // 'trip day' -> { h, m, live }, m: minutes after today's midnight
+    for (const trip in trips) {
+      const [h, p, s, t0] = trips[trip];
+      if (p === undefined) continue;
+      for (const [sid, off] of pats[p]) {
+        if (!idSet.has(sid)) continue;
+        for (let k = 0; k < 3; k++) {
+          if (!svc[s].some(([a, b]) => days[k] >= a && days[k] <= b)) continue;
+          const m = t0 + off + (k - 1) * 1440, key = trip + ' ' + k, o = rows.get(key);
+          if (m >= now.min - 90 && m < now.min + 1440 && (!o || m < o.m)) rows.set(key, { h, m, live: false });
+        }
+      }
     }
-    busEl.innerHTML = rows.length ? `<p class="lbl"><i></i>${esc(t('detail.busLive'))}</p><ul>` + rows.map((r) =>
-      `<li>${lineBadge(r.line, r.color)}<span class="hd">${esc(cap(r.heading))}</span>` +
-      `<span class="min">${esc(r.min ? t('detail.busMin', { n: r.min }) : t('detail.busNow'))}</span></li>`).join('') +
-      `</ul><p class="note">${esc(t('detail.busNote'))}</p>` : '';
-    busEl.hidden = !rows.length;
+    // A live time replaces the same trip's timetable time (a late bus too). A trip that is not in the timetable is added.
+    for (const x of (j && j.deps) || []) {
+      const tr = trips[x.trip];
+      if (!tr) continue;
+      const lp = paris(x.t * 1000), m = lp.min + (lp.day === now.day ? 0 : lp.day > now.day ? 1440 : -1440);
+      const key = [' 1', ' 0', ' 2', ' live'].map((k) => x.trip + k).find((k) => rows.has(k) && Math.abs(rows.get(k).m - m) < 90);
+      const o = key && rows.get(key);
+      if (o && (!o.live || m < o.m)) Object.assign(o, { m, live: true });
+      else if (!o) rows.set(x.trip + ' live', { h: tr[0], m, live: true });
+    }
+    const list = [...rows.values()].filter((r) => r.live || r.m >= now.min).sort((a, b) => a.m - b.m).slice(0, BUS_ROWS);
+    busEl.innerHTML = `<p class="lbl">${esc(t('detail.busNext'))}</p>` + (list.length ? '<ul>' + list.map((r) => {
+      const [line, heading, color] = d.heads[r.h], tm = clock(r.m);
+      return `<li>${lineBadge(line, color)}<span class="hd">${esc(cap(heading))}</span>` +
+        `<span class="tm${r.live ? ' live' : ''}">${esc(r.m >= 1440 ? t('detail.busTomorrow', { time: tm }) : tm)}</span></li>`;
+    }).join('') + '</ul>' : `<p class="none">${esc(t('detail.busNone'))}</p>`) + `<p class="note">${esc(t('detail.busNote'))}</p>`;
+    busEl.hidden = false;
+  }
+
+  // The buses of the stop's lines, from the same answer. setData only when there is something to show or clear.
+  const shortLine = (l) => (l.length <= 3 ? l : ({ 'M bis': 'Mb', 'night shuttle': 'NN', 'park and ride shuttle': 'P+R' }[l] || l[0].toUpperCase()));
+  function showBuses(d, net, j) {
+    const src = map.getSource('shuttle-buses');
+    if (!src) return;
+    busClock = { now: j.now, at: Date.now() };
+    const trips = d.trips[net] || {};
+    const features = (j.veh || []).map((v) => {
+      const tr = trips[v.trip], h = tr && d.heads[tr[0]];
+      if (!h || (busLines && !busLines.has(h[0]))) return null;
+      return { type: 'Feature', geometry: { type: 'Point', coordinates: [v.lon, v.lat] },
+        properties: { line: h[0], heading: h[1], color: h[2], label: shortLine(h[0]), ts: v.ts } };
+    }).filter(Boolean);
+    if (!features.length && !busOnMap) return;
+    busOnMap = features.length;
+    src.setData({ type: 'FeatureCollection', features });
+  }
+  function showBusPopup(f) {
+    const p = f.properties;
+    const nowS = busClock ? busClock.now + (Date.now() - busClock.at) / 1000 : Date.now() / 1000;
+    const age = Math.max(0, Math.round(nowS - p.ts));
+    busPopup.setLngLat(f.geometry.coordinates).setHTML(`<b>${esc(lineTitle(p.line))} ${esc(p.heading)}</b>` +
+      `<span>${esc(age < 60 ? t('detail.busAgeS', { n: age }) : t('detail.busAgeM', { n: Math.round(age / 60) }))}</span>`).addTo(map);
   }
 
   // ------------------------------------------------------------------ map events
   function bindMapEvents() {
     const hoverPopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 14, maxWidth: '260px' });
-    const interactive = ['poi-icons', 'poi-home', 'poi-dots', 'pistes', 'nordic', 'routes', 'mtb', 'lifts', 'closed-lines', 'trail-labels', 'lift-labels'];
+    const interactive = ['shuttle-buses', 'poi-icons', 'poi-home', 'poi-dots', 'pistes', 'nordic', 'routes', 'mtb', 'lifts', 'closed-lines', 'trail-labels', 'lift-labels'];
     let hovered = null;
 
     map.on('mousemove', (e) => {
@@ -877,8 +962,12 @@
       const pad = isPhone ? 14 : 6;   // fingers are less precise than a mouse
       const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
       const f = map.queryRenderedFeatures(box, { layers: interactive.filter((l) => map.getLayer(l)) })[0];
-      if (f) { hoverPopup.remove(); openDetail(f.properties.id, false); }
-      else if (isPhone && sheetMode !== 'peek') setSheet('peek');   // tap on empty map: back to the map
+      if (f && f.layer.id === 'shuttle-buses') { hoverPopup.remove(); showBusPopup(f); }
+      else if (f) { hoverPopup.remove(); openDetail(f.properties.id, false); }
+      else {   // tap on empty map: the selection closes, as with "Back to list", and phones go back to the map
+        if (state.selected) closeDetail();
+        if (isPhone && sheetMode !== 'peek') setSheet('peek');
+      }
     });
 
     let moveTimer;

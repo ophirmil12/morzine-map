@@ -259,12 +259,13 @@ button { cursor: pointer; }
 .line-badges .lbl { color: var(--ink-2); margin-inline-end: 2px; }
 .line-badges .lb, .bus-live .lb { font-weight: 700; padding: 2px 9px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
 .bus-live { margin: 0; padding: 9px 11px; border-radius: 12px; background: var(--bg-2); font-size: 14px; }
-.bus-live .lbl { margin: 0 0 7px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
-.bus-live .lbl i { width: 8px; height: 8px; border-radius: 50%; background: #1a9d4b; }
+.bus-live .lbl { margin: 0 0 7px; font-weight: 700; }
+.bus-live .none { margin: 0; }
 .bus-live ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .bus-live li { display: flex; align-items: center; gap: 8px; }
 .bus-live .hd { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bus-live .min { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bus-live .tm { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: #15202b; }
+.bus-live .tm.live { color: #13803f; }
 .bus-live .note { margin: 7px 0 0; color: var(--ink-2); font-size: 12px; line-height: 1.4; }
 
 /* "You are here" dot */
@@ -319,4 +320,5 @@ button { cursor: pointer; }
   .weather { inset-inline-end: 12px; inset-block-start: calc(15px + env(safe-area-inset-top)); padding: 5px 10px 5px 8px; font-size: 14px; }
   .maplibregl-ctrl-bottom-left .maplibregl-ctrl-group { display: none; }   /* zoom buttons: pinch instead */
   .maplibregl-popup { display: none; }                                      /* no hover on touch */
+  .maplibregl-popup.bus-pop { display: flex; }                              /* a tapped bus: how old its position is */
 }

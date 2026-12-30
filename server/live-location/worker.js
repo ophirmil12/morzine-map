@@ -3,9 +3,10 @@
 // GET /places: the pinned places (the House and others), edited on the admin page (admin-worker.js).
 //
 // GET /bus?net=lesgets&stops=GET_Puth,GET_Charni: the next buses at these stops, from the free shuttle
-// networks' live feeds (Pysae, GTFS-RT, no key). Reply: { now, deps: [{ trip, stop, t }] }, times in
-// seconds. Only trips already under way are in the feed: the map keeps the timetable for the rest.
-// Each feed is kept BUS_KEEP_MS, so many phones looking at stops make one request to Pysae.
+// networks' live feeds (Pysae, GTFS-RT, no key). Reply: { now, deps: [{ trip, stop, t }],
+// veh: [{ trip, lat, lon, ts }] }, times in seconds. deps: predicted departures, only for trips already
+// under way (the map keeps the timetable for the rest). veh: where the network's buses are, with the
+// time of each position. Each feed is kept BUS_KEEP_MS, so many phones make one request to Pysae.
 //
 // POST /pos, with a JSON body:
 //   { id, name, lat, lon, acc, afterHours }   share my position, get everyone else who shares
@@ -35,6 +36,7 @@ const BUS_GROUPS = { morzine: 'skibus_morzine-avoriaz', lesgets: 'les-gets' };  
 const BUS_KEEP_MS = 20 * 1000;
 const BUS_AHEAD_S = 90 * 60;   // departures up to 90 minutes ahead
 const BUS_MAX = 20;
+const BUS_VEH_MAX_AGE_S = 15 * 60;   // buses silent for longer are left out
 
 export default {
   async fetch(request, env) {
@@ -162,16 +164,23 @@ async function publicKey(id) {
 }
 
 // ---------------------------------------------------------------- live shuttle times
-const busFeeds = {};   // net -> { t, p: promise of Map stop id -> [[trip, time]] }, per Worker instance
+const busFeeds = {};   // 'net kind' -> { t, p: promise of the parsed feed }, per Worker instance
 
-function busFeed(net) {
-  const c = busFeeds[net];
+function busFetch(net, kind, parse) {
+  const key = net + ' ' + kind, c = busFeeds[key];
   if (c && Date.now() - c.t < BUS_KEEP_MS) return c.p;
-  const url = `https://api.pysae.com/api/v4/groups/${BUS_GROUPS[net]}/gtfs-rt/trip-update?format=plaintext`;
+  const url = `https://api.pysae.com/api/v4/groups/${BUS_GROUPS[net]}/gtfs-rt/${kind}?format=plaintext`;
   const p = fetch(url, { headers: { Accept: 'application/json' } }).then((r) => {
     if (!r.ok) throw new Error(String(r.status));
     return r.json();
-  }).then((feed) => {
+  }).then(parse);
+  busFeeds[key] = { t: Date.now(), p };   // a failure is also kept BUS_KEEP_MS: no retry storm
+  return p;
+}
+
+// Predicted departures: Map stop id -> [[trip, time]].
+function busFeed(net) {
+  return busFetch(net, 'trip-update', (feed) => {
     const byStop = new Map();
     for (const e of feed.entity || []) {
       const tu = e.tripUpdate;
@@ -186,8 +195,14 @@ function busFeed(net) {
     }
     return byStop;
   });
-  busFeeds[net] = { t: Date.now(), p };   // a failure is also kept BUS_KEEP_MS: no retry storm
-  return p;
+}
+
+// Bus positions: [{ trip, lat, lon, ts }], only buses on a trip.
+function busVehicles(net) {
+  return busFetch(net, 'vehicle-position', (feed) => (feed.entity || []).map((e) => e.vehicle).filter((v) =>
+    v && v.trip && v.trip.tripId && v.position).map((v) => ({
+    trip: v.trip.tripId, lat: round5(v.position.latitude), lon: round5(v.position.longitude), ts: Number(v.timestamp) || 0
+  })));
 }
 
 async function bus(params, cors) {
@@ -198,9 +213,12 @@ async function bus(params, cors) {
     return new Response(JSON.stringify({ error: 'bad request' }), { status: 400, headers });
   }
   const now = Math.floor(Date.now() / 1000);
-  let byStop;
-  try { byStop = await busFeed(net); }
-  catch (e) { return new Response(JSON.stringify({ now, deps: [], error: 'feed' }), { status: 502, headers }); }
+  const [deps0, veh0] = await Promise.allSettled([busFeed(net), busVehicles(net)]);
+  if (deps0.status === 'rejected' && veh0.status === 'rejected') {
+    return new Response(JSON.stringify({ now, deps: [], veh: [], error: 'feed' }), { status: 502, headers });
+  }
+  const byStop = deps0.status === 'fulfilled' ? deps0.value : new Map();
+  const veh = veh0.status === 'fulfilled' ? veh0.value.filter((v) => v.ts >= now - BUS_VEH_MAX_AGE_S).slice(0, 60) : [];
   const deps = [];
   for (const stop of stops) {
     for (const [trip, t] of byStop.get(stop) || []) {
@@ -208,5 +226,5 @@ async function bus(params, cors) {
     }
   }
   deps.sort((a, b) => a.t - b.t);
-  return new Response(JSON.stringify({ now, deps: deps.slice(0, BUS_MAX) }), { headers });
+  return new Response(JSON.stringify({ now, deps: deps.slice(0, BUS_MAX), veh }), { headers });
 }

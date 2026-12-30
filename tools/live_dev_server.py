@@ -19,7 +19,7 @@ PLACES = {"house-1": {"id": "house-1", "name": "House", "emoji": "🏠", "color"
                       "description": "The chalet is in Les Gets. This spot is approximate until we have the exact address.",
                       "lat": 46.152177, "lon": 6.65449, "updated": 0}}
 BUS_GROUPS = {"morzine": "skibus_morzine-avoriaz", "lesgets": "les-gets"}
-BUS_FEEDS = {}   # net -> (time, stop id -> [(trip, t)]), kept 20 s like the Worker
+BUS_FEEDS = {}   # net -> (time, stop id -> [(trip, t)], buses), kept 20 s like the Worker
 ROOT = __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 
 
@@ -70,12 +70,17 @@ def bus(query):
         return 400, {"error": "bad request"}
     now = int(time.time())
     if net not in BUS_FEEDS or time.time() - BUS_FEEDS[net][0] > 20:
-        url = f"https://api.pysae.com/api/v4/groups/{BUS_GROUPS[net]}/gtfs-rt/trip-update?format=plaintext"
+        get = lambda kind: json.load(urllib.request.urlopen(urllib.request.Request(
+            f"https://api.pysae.com/api/v4/groups/{BUS_GROUPS[net]}/gtfs-rt/{kind}?format=plaintext",
+            headers={"User-Agent": "morzine-map"}), timeout=15))
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "morzine-map"}), timeout=15) as r:
-                feed = json.load(r)
+            feed, vfeed = get("trip-update"), get("vehicle-position")
         except Exception:
-            return 502, {"now": now, "deps": [], "error": "feed"}
+            return 502, {"now": now, "deps": [], "veh": [], "error": "feed"}
+        buses = [{"trip": v["trip"]["tripId"], "lat": round(v["position"]["latitude"], 5),
+                  "lon": round(v["position"]["longitude"], 5), "ts": int(v.get("timestamp") or 0)}
+                 for v in (e.get("vehicle") for e in vfeed.get("entity", []))
+                 if v and (v.get("trip") or {}).get("tripId") and v.get("position")]
         by_stop = {}
         for e in feed.get("entity", []):
             tu = e.get("tripUpdate") or {}
@@ -85,10 +90,10 @@ def bus(query):
                 t = int((u.get("departure") or {}).get("time") or (u.get("arrival") or {}).get("time") or 0)
                 if t and u.get("stopId") and u.get("scheduleRelationship") != "SKIPPED":
                     by_stop.setdefault(u["stopId"], []).append((tu["trip"]["tripId"], t))
-        BUS_FEEDS[net] = (time.time(), by_stop)
+        BUS_FEEDS[net] = (time.time(), by_stop, buses)
     deps = sorted(({"trip": trip, "stop": s, "t": t} for s in stops for trip, t in BUS_FEEDS[net][1].get(s, [])
                    if now - 30 <= t <= now + 90 * 60), key=lambda d: d["t"])
-    return 200, {"now": now, "deps": deps[:20]}
+    return 200, {"now": now, "deps": deps[:20], "veh": [v for v in BUS_FEEDS[net][2] if v["ts"] >= now - 15 * 60][:60]}
 
 
 class Handler(BaseHTTPRequestHandler):

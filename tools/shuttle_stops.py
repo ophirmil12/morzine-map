@@ -5,8 +5,8 @@ The networks publish their timetables through Pysae, the live-tracking app they 
   Les Gets Bus (lines A to E, the night shuttle and the park-and-ride shuttle)
 All of them are free (morzine-avoriaz.com, lesgets.com, valleedaulps.com).
 
-The layer is on when the map opens. Writes data_src/shuttles.json: one entry per stop, with its position, a name and a description
-that holds the timetable from the build day to the end of the season. tools/fetch_site_data.py
+The layer is on when the map opens. Writes data_src/shuttles.json: one entry per stop, with its position, a name and a short
+description (the card lists the next buses itself, from the timetable in shuttle_routes.json and the live feed). tools/fetch_site_data.py
 adds those stops to site/data/. Stops on both sides of a road become one stop.
 Also writes data_src/shuttle_routes.json: the path of each line (from the feeds' shapes.txt), simplified,
 in the line's colour, and each trip's line and heading (the live times name only the trip). Each stop lists the routes whose buses call at it ("routes"), and the map draws
@@ -47,7 +47,6 @@ NETWORKS = {
                 "E": "Les Nants", "night shuttle": "the hamlets"},
     },
 }
-MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
 def feed(key, refresh):
@@ -136,39 +135,14 @@ def hm(t):
     return h * 60 + m
 
 
-def fmt(m):
-    return f"{m // 60}:{m % 60:02d}"
-
-
-def times_text(mins):
-    """Departures, with regular runs shortened: '8:00 to 9:00 every 10 min, 9:15, 9:30'."""
-    mins = sorted(set(mins))
-    out, i = [], 0
-    while i < len(mins):
-        j = i
-        if i + 1 < len(mins):
-            gap = mins[i + 1] - mins[i]
-            while j + 1 < len(mins) and mins[j + 1] - mins[j] == gap:
-                j += 1
-        if j - i >= 3:   # at least four buses at the same interval
-            out.append(f"{fmt(mins[i])} to {fmt(mins[j])} every {mins[i + 1] - mins[i]} min")
-            i = j + 1
-        else:
-            out.append(fmt(mins[i]))
-            i += 1
-    return ", ".join(out)
-
-
-def date_ranges(dates):
-    dates, runs = sorted(dates), []
-    for d in dates:
+def day_runs(dates):
+    runs = []
+    for d in sorted(dates):
         if runs and (d - runs[-1][1]).days == 1:
             runs[-1][1] = d
         else:
             runs.append([d, d])
-    label = lambda d: f"{d.day} {MONTHS[d.month - 1]}"
-    span = lambda a, b: label(a) if a == b else (f"{a.day} to {label(b)}" if a.month == b.month else f"{label(a)} to {label(b)}")
-    return " and ".join(span(a, b) for a, b in runs)
+    return runs
 
 
 def join_words(words):
@@ -187,6 +161,9 @@ def build(key, refresh, start):
     # Departures per GTFS stop: (line, heading) -> date -> [minutes]
     deps = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(list)))
     trips = {}   # trip_id -> (line, heading, colour), for the live times (the live feed names only the trip)
+    # The timetable for the card's next buses: per trip, its stop pattern (stop, minutes after the first
+    # departure, for the stops where it can be boarded), its service and its first departure.
+    timing, patterns = {}, {}
     used = collections.defaultdict(set)   # (route_id, shape_id) -> GTFS stops its counted trips call at
     for t in g["trips"]:
         if t["route_id"] in net["skip_routes"] or not days.get(t["service_id"]):
@@ -201,6 +178,10 @@ def build(key, refresh, start):
         else:
             heading = f"to {last}"
         trips[t["trip_id"]] = (line, heading, colour(route_info[t["route_id"]].get("route_color")))
+        if len(seq) > 1:
+            t0 = hm(seq[0]["departure_time"] or seq[0]["arrival_time"])
+            pat = tuple((r["stop_id"], hm(r["departure_time"] or r["arrival_time"]) - t0) for r in seq[:-1])
+            timing[t["trip_id"]] = (patterns.setdefault(pat, len(patterns)), t["service_id"], t0)
         for r in seq[:-1]:   # the last stop is where the bus arrives, not a departure
             for d in days[t["service_id"]]:
                 deps[r["stop_id"]][(line, heading)][d].append(hm(r["departure_time"] or r["arrival_time"]))
@@ -256,7 +237,6 @@ def build(key, refresh, start):
             for lh, per_day in deps[sid].items():
                 for d, m in per_day.items():
                     table[lh][d] += m
-        order = lambda lh: (list(net["lines"].values()).index(lh[0]), lh[1])
         lines = sorted({lh[0] for lh in table}, key=lambda l: list(net["lines"].values()).index(l))
         montriond = key == "morzine" and set(lines) <= {"M", "M bis"} and lat > 46.185
         village = "Montriond" if montriond else ("Les Gets" if key == "lesgets" else "Morzine")
@@ -267,17 +247,8 @@ def build(key, refresh, start):
             named[0] = ("Line " if len(short) == 1 else "Lines ") + named[0]
         named[0] = named[0][:1].upper() + named[0][1:]
         verb = "stops" if len(named) == 1 else "stop"
-        parts = [f"This stop is on the free {network}. {join_words(named)} {verb} here. "
-                 "The times below are for every day. Follow the buses live in the Pysae app."]
-        for lh in sorted(table, key=order):
-            line, heading = lh
-            title = (f"Line {line}" if len(line) <= 6 else f"{line[:1].upper()}{line[1:]}") + f" {heading}"
-            # Days with the same departures share one row.
-            rows = collections.defaultdict(set)
-            for d, m in table[lh].items():
-                rows[tuple(sorted(set(m)))].add(d)
-            body = [f"{date_ranges(ds)}: {times_text(m)}" for m, ds in sorted(rows.items(), key=lambda kv: min(kv[1]))]
-            parts.append(title + "\n" + "\n".join(body))
+        # The card lists the next buses itself (timetable plus live times), so the text stays short.
+        parts = [f"This stop is on the free {network}. {join_words(named)} {verb} here."]
         ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
         slug = re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
         out.append({"id": f"shuttle-{key}-{slug}", "network": net["label"], "net": key, "lon": round(lon, 6),
@@ -294,15 +265,20 @@ def build(key, refresh, start):
         seen[s["id"]] += 1
         if seen[s["id"]] > 1:
             s["id"] += f"-{seen[s['id']]}"
-    return out, routes, trips
+    used_svc = sorted({s for _, s, _ in timing.values()})
+    ranges = lambda ds: [[a.strftime("%Y%m%d"), b.strftime("%Y%m%d")] for a, b in day_runs(ds)]
+    sched = {"patterns": [[list(x) for x in p] for p in sorted(patterns, key=patterns.get)],
+             "services": {s: ranges(days[s]) for s in used_svc},
+             "trips": {tid: list(v) for tid, v in timing.items()}}
+    return out, routes, trips, sched
 
 
 def main():
     refresh = "--refresh" in sys.argv
     today = datetime.date.today()
-    stops, routes, trips = [], [], {}
+    stops, routes, trips, sched = [], [], {}, {}
     for key in NETWORKS:
-        st, rt, trips[key] = build(key, refresh, today)
+        st, rt, trips[key], sched[key] = build(key, refresh, today)
         stops += st
         routes += rt
     names = collections.Counter(s["name"] for s in stops)
@@ -328,8 +304,9 @@ def main():
         json.dump({"about": "Shuttle route lines, made by tools/shuttle_stops.py from the networks' GTFS shapes. "
                             f"One per line and path used by the timetables, simplified to {SIMPLIFY_M} m. "
                             "Stops in shuttles.json list their route keys. trips: each network's trip ids with "
-                            "their line, heading and colour, for the live times.",
-                   "built": today.isoformat(), "routes": routes, "trips": trips}, fh, ensure_ascii=False, separators=(",", ":"))
+                            "their line, heading and colour, for the live times. sched: each network's timetable as trip "
+                            "patterns, for the card's next buses.",
+                   "built": today.isoformat(), "routes": routes, "trips": trips, "sched": sched}, fh, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(routes)} routes written to {os.path.relpath(ROUTES_OUT, ROOT)}")
 
 

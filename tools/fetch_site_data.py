@@ -428,14 +428,26 @@ def main():
                           "geometry": {"type": "LineString", "coordinates": r["coords"]}} for r in sr["routes"]],
             "stops": {e["id"]: e["routes"] for e in sh["stops"] if e.get("routes")},
         }
-        # Live times (site/js/app.js asks the location Worker's /bus): each stop's network and GTFS stop
-        # ids, and each trip's [line, heading, colour] as an index into "heads".
+        # Next buses on a stop's card (site/js/app.js): each stop's network and GTFS stop ids ("live"),
+        # [line, heading, colour] per heading ("heads"), and per network the timetable: stop patterns
+        # ("pats": [[stop id, minutes after the first departure], ...]), service days ("svc": date
+        # ranges) and trips ("trips": trip id -> [head, pattern, service, first departure in minutes]).
+        # The live times from the Worker's /bus name only the trip.
         heads = sorted({tuple(v) for per in sr.get("trips", {}).values() for v in per.values()})
         idx = {h: i for i, h in enumerate(heads)}
         shuttle_routes["live"] = {e["id"]: [e["net"], e["gtfs_stops"]] for e in sh["stops"] if e.get("net")}
         shuttle_routes["heads"] = [list(h) for h in heads]
-        shuttle_routes["trips"] = {net: {tid: idx[tuple(v)] for tid, v in per.items()}
-                                   for net, per in sr.get("trips", {}).items()}
+        shuttle_routes["trips"], shuttle_routes["pats"], shuttle_routes["svc"] = {}, {}, {}
+        for net, per in sr.get("trips", {}).items():
+            sc = sr.get("sched", {}).get(net, {"patterns": [], "services": {}, "trips": {}})
+            svc_ids = sorted(sc["services"])
+            si = {s: i for i, s in enumerate(svc_ids)}
+            shuttle_routes["pats"][net] = sc["patterns"]
+            shuttle_routes["svc"][net] = [sc["services"][s] for s in svc_ids]
+            shuttle_routes["trips"][net] = {
+                tid: [idx[tuple(v)]] + ([sc["trips"][tid][0], si[sc["trips"][tid][1]], sc["trips"][tid][2]]
+                                        if tid in sc["trips"] else [])
+                for tid, v in per.items()}
         print("shuttle routes:", len(sr["routes"]))
 
     # Pinned places (the House and others) are not built here: they live in the location Worker's

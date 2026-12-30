@@ -23,8 +23,8 @@ whether it costs work on every frame, every move or every minute. If it does, fi
   - location sharing: one request every 3 minutes, which both sends and receives, only while visible
   - mountain weather (`site/js/weather.js`): one request every 30 minutes, only while visible
   - pinned places (`site/js/places.js`): once on load, then at most every 15 minutes when the page comes back
-  - live shuttle times (`liveBus()` in `site/js/app.js`): only while a shuttle stop's card is open and the page
-    is visible, once on open, then every 30 seconds. They stop when the card closes.
+  - live shuttle times and bus positions (`liveBus()` in `site/js/app.js`): only while a shuttle stop's card is
+    open and the page is visible, once on open, then every 30 seconds. They stop when the card closes.
 - Never send requests for areas outside the map. Tile sources with limited coverage need `bounds`
   (see `DEM_BOUNDS` in `site/js/app.js` and the contours source in `site/js/basemap.js`).
 - No analytics, trackers, ads or third-party widgets.
@@ -109,8 +109,11 @@ whether it costs work on every frame, every move or every minute. If it does, fi
   line's own colour with a white edge, under the runs and lifts. Its card shows a coloured badge per line.
   The routes go away when the card closes. `site/data/shuttle_routes.json` is fetched only when the first
   stop is selected, and it is in the service worker's precache, so it works offline.
-  The card also shows the next buses live, from the location Worker's `/bus` (it passes on Pysae's live feed,
-  which only has buses already on their trip). The timetable stays under it. Offline, the box stays hidden.
+  The card lists the next 6 buses: timetable times in black (worked out on the phone from the timetable in
+  `shuttle_routes.json`, so it works offline) and live times in green, from the location Worker's `/bus` (it
+  passes on Pysae's live feed, which only has buses already on their trip). The same answer puts the buses of
+  the stop's lines on the map, as tags in the line's colour. A tap on a bus says how old its position is.
+- **A tap on empty map closes the selected item's card**, the same as "Back to list".
 - **Three arrow styles must stay different:** lifts have open grey chevrons, ski runs solid triangles in the
   run's colour, and bus routes a disc in the line's colour with a white chevron (route lines are in travel order).
 - **Home screen:** `site/manifest.webmanifest` (Android) and the apple-* tags in `index.html`
@@ -148,15 +151,15 @@ whether it costs work on every frame, every move or every minute. If it does, fi
   - `snowparks.json`: the Snow parks group (office line ids, and what was left out and why)
   - `toilets.json`: the Toilets group: the office's five, plus hand-checked ones from OpenStreetMap
     with their OSM ids
-  - `shuttles.json`: the Free shuttles group (Morzine, Montriond and Les Gets stops, timetables in the
-    descriptions). Made by `tools/shuttle_stops.py` from the networks' GTFS feeds on Pysae. Each stop keeps its
-    network and GTFS stop ids for the live times. The timetables
+  - `shuttles.json`: the Free shuttles group (Morzine, Montriond and Les Gets stops, with short descriptions:
+    the card lists the next buses itself). Made by `tools/shuttle_stops.py` from the networks' GTFS feeds on
+    Pysae. Each stop keeps its network and GTFS stop ids for the live times. The timetables
     start on the day the tool runs, so rerun it (then the fetch script) when the networks change their times
     or for a new season. Each stop lists the keys of the routes that board there (`routes`).
   - `shuttle_routes.json`: the bus routes, also made by `tools/shuttle_stops.py`: one line per line and path
     (the feeds' `shapes.txt`), in the line's colour, simplified to 4 m, plus each trip's line and heading. The
     fetch script turns it into `site/data/shuttle_routes.json` (the routes, a stop id to route keys map, and
-    the tables the live times need: each stop's GTFS ids and each trip's line).
+    the tables the next buses need: each stop's GTFS ids, each trip's line, and the timetable as trip patterns).
   - `ski_descriptions_en.json`: piste and lift texts
   - `ski_fixes_2027.json`: lift and piste changes for winter 2026-27
   - `lift_bottoms.json`: bottom station of each lift (made by `tools/lift_bottoms.py` from the
