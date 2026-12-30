@@ -27,6 +27,8 @@ whether it costs work on every frame, every move or every minute. If it does, fi
     open and the page is visible, once on open, then every 30 seconds. They stop when the card closes.
 - Never send requests for areas outside the map. Tile sources with limited coverage need `bounds`
   (see `DEM_BOUNDS` in `site/js/app.js` and the contours source in `site/js/basemap.js`).
+  The contour lines also read the tiles around each elevation tile, so `site/tiles/dem/` has a ring of
+  tiny edge tiles around the area at zooms 12 to 14 (`tools/dem_ring_tiles.py`). Rerun it if the area changes.
 - No analytics, trackers, ads or third-party widgets.
 - Load no new libraries without a strong reason. Pin exact versions.
 
@@ -112,7 +114,7 @@ whether it costs work on every frame, every move or every minute. If it does, fi
   The card lists the next 6 buses: timetable clock times in black (worked out on the phone from the timetable in
   `shuttle_routes.json`, so it works offline) and live minutes until the bus comes in green, from the location Worker's `/bus` (it
   passes on Pysae's live feed, which only has buses already on their trip). The same answer puts the buses of
-  the stop's lines on the map, as tags in the line's colour. A tap on a bus says how old its position is.
+  the stop's lines on the map, as tags in the line's colour with a bus symbol and the line's name. A tap on a bus says how old its position is.
   The stop icons are white-ish with a teal edge and a teal bus (`INVERTED` in `site/js/icons.js`). Each stop's
   card ends with a link to the lesgets.com free shuttles page (`MORE_URL` in `tools/shuttle_stops.py`).
 - **A tap on empty map closes the selected item's card**, the same as "Back to list".

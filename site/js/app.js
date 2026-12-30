@@ -411,27 +411,34 @@
       paint: { 'circle-radius': 21, 'circle-color': 'rgba(255,212,0,.35)', 'circle-stroke-color': '#ffd400', 'circle-stroke-width': 3 } },
     'poi-icons');
 
-    // Live buses of the selected shuttle stop's lines (see showBuses): a rounded tag in the line's colour
-    // with the line's name, drawn once per line. On top, so a tap reaches them.
+    // Live buses of the selected shuttle stop's lines (see showBuses): a tag in the line's colour with a
+    // bus symbol and the line's name, a white edge and a shadow, so it stands out from the route arrows.
+    // Drawn once per line. On top, so a tap reaches it.
     map.on('styleimagemissing', (e) => {
       if (!e.id.startsWith('bus-veh-') || map.hasImage(e.id)) return;
       const color = e.id.slice(8, 15), label = e.id.slice(16);
-      const r = Math.min(window.devicePixelRatio || 1, 2), w = label.length > 1 ? 14 + 8 * label.length : 24, h = 22;
-      const cv = document.createElement('canvas'); cv.width = w * r; cv.height = h * r;
-      const c = cv.getContext('2d'); c.scale(r, r);
-      const x0 = 1.5, y0 = 1.5, x1 = w - 1.5, y1 = h - 1.5, rad = 6;
+      const r = Math.min(window.devicePixelRatio || 1, 2), pad = 4, h = 30;
+      const cv = document.createElement('canvas'), c = cv.getContext('2d');
+      c.font = 'bold 15px system-ui, sans-serif';
+      const w = Math.ceil(pad * 2 + 6 + 19 + 3 + c.measureText(label).width + 6);
+      cv.width = w * r; cv.height = h * r; c.scale(r, r);
+      const x0 = 3, y0 = 3, x1 = w - 3, y1 = h - 3, rad = 8;
       c.beginPath(); c.moveTo(x0 + rad, y0); c.arcTo(x1, y0, x1, y1, rad); c.arcTo(x1, y1, x0, y1, rad);
       c.arcTo(x0, y1, x0, y0, rad); c.arcTo(x0, y0, x1, y0, rad); c.closePath();
-      c.fillStyle = color; c.fill(); c.lineWidth = 2.4; c.strokeStyle = '#ffffff'; c.stroke();
+      c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 4; c.shadowOffsetY = 1;
+      c.fillStyle = '#ffffff'; c.fill();
+      c.shadowColor = 'transparent';
+      c.lineWidth = 2.6; c.strokeStyle = '#ffffff'; c.fillStyle = color; c.fill(); c.stroke();
       const n = parseInt(color.slice(1), 16), lum = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
-      c.fillStyle = lum > 160 ? '#15202b' : '#ffffff'; c.font = 'bold 12px system-ui, sans-serif';
-      c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, w / 2, h / 2 + 0.5);
+      c.fillStyle = lum > 160 ? '#15202b' : '#ffffff'; c.textBaseline = 'middle';
+      c.font = '19px "Material Symbols Rounded"'; c.fillText('directions_bus', x0 + pad + 2, h / 2 + 0.5);
+      c.font = 'bold 15px system-ui, sans-serif'; c.fillText(label, x0 + pad + 2 + 19 + 3, h / 2 + 1);
       map.addImage(e.id, c.getImageData(0, 0, w * r, h * r), { pixelRatio: r });
     });
     map.addSource('shuttle-buses', { type: 'geojson', data: emptyFC() });
     map.addLayer({ id: 'shuttle-buses', type: 'symbol', source: 'shuttle-buses',
       layout: { 'icon-image': ['concat', 'bus-veh-', ['get', 'color'], '-', ['get', 'label']],
-        'icon-size': ['interpolate', ['linear'], ['zoom'], 12, 0.8, 15, 1],
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 12, 0.85, 15, 1.05],
         'icon-allow-overlap': true, 'icon-ignore-placement': true } });
 
     bindMapEvents();
