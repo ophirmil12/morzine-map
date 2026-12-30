@@ -422,7 +422,9 @@ def main():
             sr = json.load(fh)
         shuttle_routes = {
             "type": "FeatureCollection",
-            "features": [{"type": "Feature", "properties": {"k": r["key"], "line": r["line"], "color": r["color"]},
+            # Coordinates in travel order (the map's arrows follow them). "both": the line also runs it backwards.
+            "features": [{"type": "Feature", "properties": {"k": r["key"], "line": r["line"], "color": r["color"],
+                                                            **({"both": True} if r.get("both") else {})},
                           "geometry": {"type": "LineString", "coordinates": r["coords"]}} for r in sr["routes"]],
             "stops": {e["id"]: e["routes"] for e in sh["stops"] if e.get("routes")},
         }

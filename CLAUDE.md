@@ -64,6 +64,9 @@ whether it costs work on every frame, every move or every minute. If it does, fi
 - **The terms page (`site/terms/`) and the admin link (`site/admin/`) are never cached.** They are not
   linked from the map and not indexed.
 - **The service worker only runs off localhost**, or locally with `?sw=1`.
+- **Base-map tiles are stored without OpenFreeMap's build** in their address (`tileKey()`), because
+  OpenFreeMap publishes a new build about every week. A tile is fetched again only after 90 days, so
+  phones do not download the area again for each build.
 
 ## Camera
 
@@ -104,6 +107,8 @@ whether it costs work on every frame, every move or every minute. If it does, fi
   line's own colour with a white edge, under the runs and lifts. Its card shows a coloured badge per line.
   The routes go away when the card closes. `site/data/shuttle_routes.json` is fetched only when the first
   stop is selected, and it is in the service worker's precache, so it works offline.
+- **Three arrow styles must stay different:** lifts have open grey chevrons, ski runs solid triangles in the
+  run's colour, and bus routes a disc in the line's colour with a white chevron (route lines are in travel order).
 - **Home screen:** `site/manifest.webmanifest` (Android) and the apple-* tags in `index.html`
   (iPhone), named "Morzine Map", skier icon on the logo navy. `tools/make_app_icons.py` redraws the icons.
 - **Live status colours:** closed lines are grey and dashed. The update time is green under 10

@@ -214,8 +214,9 @@ def build(key, refresh, start):
         else:
             groups.append({"members": [(pos, name)], "ids": [sid]})
 
-    # Route lines: one per line and path actually used, simplified. The same line on the same path
-    # (either way round) is kept once.
+    # Route lines: one per line and path actually used, simplified, in travel order (the shape's point
+    # order is the bus's direction, and the map's arrows follow it). The same line on the same path is
+    # kept once. A path the line also runs the other way round is kept once, marked "both".
     pts = collections.defaultdict(list)
     for p in g.get("shapes", []):
         pts[p["shape_id"]].append((int(p["shape_pt_sequence"]), float(p["shape_pt_lon"]), float(p["shape_pt_lat"])))
@@ -228,7 +229,11 @@ def build(key, refresh, start):
         coords = [[round(x, 5), round(y, 5)] for x, y in simplify([(x, y) for _, x, y in sorted(pts[shape_id])], SIMPLIFY_M)]
         coords = [c for i, c in enumerate(coords) if i == 0 or c != coords[i - 1]]
         geom = (line, tuple(map(tuple, coords)))
-        rkey = seen_geom.get(geom) or seen_geom.get((line, geom[1][::-1]))
+        rkey = seen_geom.get(geom)
+        back = seen_geom.get((line, geom[1][::-1])) if len(coords) > 1 and coords[0] != coords[-1] else None
+        if back and not rkey:
+            rkey = back
+            next(r for r in routes if r["key"] == back)["both"] = True
         if not rkey:
             rkey = f"{key[0]}{len(routes) + 1}"
             seen_geom[geom] = rkey

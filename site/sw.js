@@ -3,7 +3,7 @@
  * (GitHub Pages only lets browsers cache files for 10 minutes; this keeps them for weeks.)
  *
  *   Whole area, offline: after the first load the page asks for 'save-area', and this worker
- *     downloads every terrain tile and every base-map tile of the area (about 40 MB, done once,
+ *     downloads every terrain tile and every base-map tile of the area (about 20 MB, done once,
  *     typically at home on Wi-Fi). Already-saved tiles are skipped, so an interrupted download
  *     simply continues on the next visit. Progress is posted to the page.
  *
@@ -12,14 +12,18 @@
  *     site therefore shows on the visit after it is published.
  *   Terrain tiles (tiles/dem), base-map tiles, fonts, libraries: cache first, kept until the
  *     cache is full (MAX_TILES), never fetched twice. Their addresses never change content.
+ *   Base-map tiles: OpenFreeMap puts its build in every tile address and publishes a new build
+ *     about once a week. The map hardly changes from one build to the next, so tiles are stored
+ *     without the build (tileKey) and fetched again only once they are TILE_MAX_AGE old.
  *
  * Bump VERSION to throw away every cached app file (tiles are kept).
  */
-const VERSION = 'v24';
+const VERSION = 'v25';
 const APP_CACHE = `app-${VERSION}`;
 const TILE_CACHE = 'tiles-v1';
 const LIB_CACHE = 'libs-v1';
 const MAX_TILES = 8000;
+const TILE_MAX_AGE = 90 * 24 * 3600 * 1000;   // base-map tiles: refreshed after 90 days
 // Area saved for offline use (same as the map's limits) and its zoom levels.
 const AREA = { west: 6.56, south: 46.09, east: 6.89, north: 46.26 };
 const BASEMAP_TILEJSON = 'https://tiles.openfreemap.org/planet';
@@ -57,8 +61,50 @@ self.addEventListener('activate', (event) => {
     const keep = [APP_CACHE, TILE_CACHE, LIB_CACHE];
     for (const k of await caches.keys()) if (!keep.includes(k)) await caches.delete(k);
     await self.clients.claim();
+    // Base-map tiles stored under a build's address (before v25): keep one copy under the
+    // address without the build and delete the rest, so old builds do not fill the cache.
+    const cache = await caches.open(TILE_CACHE);
+    for (const req of await cache.keys()) {
+      const key = tileKey(req.url);
+      if (key === req.url) continue;
+      if (!(await cache.match(key))) {
+        const res = await cache.match(req);
+        if (res) await cache.put(key, stamped(res));
+      }
+      await cache.delete(req);
+    }
   })());
 });
+
+// Base-map tile address without OpenFreeMap's build:
+// tiles.openfreemap.org/planet/20261227_080001_pt/14/8530/5800.pbf -> tiles.openfreemap.org/planet/14/8530/5800.pbf
+function tileKey(url) {
+  const u = new URL(url);
+  if (u.hostname !== 'tiles.openfreemap.org') return url;
+  const m = u.pathname.match(/^\/([^/]+)\/[^/]+\/(\d+\/\d+\/\d+\.pbf)$/);
+  return m ? `${u.origin}/${m[1]}/${m[2]}` : url;
+}
+// A copy of a response with the time it was saved (the server's Date header is hidden from us).
+function stamped(res) {
+  const headers = new Headers(res.headers);
+  headers.set('X-Saved', String(Date.now()));
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+const fresh = (res) => Date.now() - Number(res.headers.get('X-Saved') || 0) < TILE_MAX_AGE;
+
+// Base-map tiles: from the cache, whatever build the map asks for. A tile older than
+// TILE_MAX_AGE is still shown at once and replaced in the background.
+async function baseTile(req, key, event) {
+  const cache = await caches.open(TILE_CACHE);
+  const hit = await cache.match(key);
+  if (hit && fresh(hit)) return hit;
+  const update = fetch(req).then((res) => {
+    if (res.ok) { cache.put(key, stamped(res.clone())); trim(cache, MAX_TILES); }
+    return res;
+  });
+  if (hit) { event.waitUntil(update.catch(() => {})); return hit; }
+  return update;
+}
 
 async function cacheFirst(req, name, cap) {
   const cache = await caches.open(name);
@@ -125,10 +171,12 @@ async function saveArea() {
   await Promise.all(Array.from({ length: 6 }, async () => {
     while (next < urls.length) {
       const url = urls[next++];
+      const key = tileKey(url), base = key !== url;
       try {
-        if (!(await cache.match(url))) {
+        const hit = await cache.match(key);
+        if (!hit || (base && !fresh(hit))) {
           const res = await fetch(url);
-          if (res.ok) await cache.put(url, res); else failed++;
+          if (res.ok) await cache.put(key, base ? stamped(res) : res); else failed++;
         }
       } catch (e) { failed++; }
       done++;
@@ -175,7 +223,9 @@ self.addEventListener('fetch', (event) => {
   }
   if (TILE_HOSTS.includes(url.hostname)) {
     // Tiles and glyphs never change at a given address; the tile index (TileJSON) does.
-    if (/\.(pbf|png|mvt)$/.test(url.pathname)) event.respondWith(cacheFirst(req, TILE_CACHE, MAX_TILES));
+    const key = tileKey(req.url);
+    if (key !== req.url) event.respondWith(baseTile(req, key, event));
+    else if (/\.(pbf|png|mvt)$/.test(url.pathname)) event.respondWith(cacheFirst(req, TILE_CACHE, MAX_TILES));
     else event.respondWith(staleWhileRevalidate(req, LIB_CACHE, event));
     return;
   }

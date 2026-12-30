@@ -262,6 +262,31 @@
     addSki({ id: 'shuttle-routes', type: 'line', source: 'shuttle-routes',
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': ['get', 'color'], 'line-width': width(3.6) } });
+    // Bus direction arrows: route lines run in travel order (tools/shuttle_stops.py), so a disc in the
+    // line's colour with a white chevron points the way the bus goes. This third style must stay
+    // different from the lifts' open grey chevrons and the runs' solid triangles. One small image per
+    // colour, drawn the first time it is needed. "both": the line runs that path both ways.
+    map.on('styleimagemissing', (e) => {
+      if (!e.id.startsWith('bus-arrow-') || map.hasImage(e.id)) return;
+      const r = Math.min(window.devicePixelRatio || 1, 2), size = 20, px = size * r;
+      const cv = document.createElement('canvas'); cv.width = cv.height = px;
+      const c = cv.getContext('2d'); c.scale(r, r); c.lineCap = 'round'; c.lineJoin = 'round';
+      c.beginPath(); c.arc(10, 10, 8.4, 0, 2 * Math.PI);
+      c.fillStyle = e.id.slice('bus-arrow-'.length); c.fill();
+      c.strokeStyle = '#ffffff'; c.lineWidth = 1.6; c.stroke();
+      c.beginPath(); c.moveTo(7.6, 5.6); c.lineTo(12.4, 10); c.lineTo(7.6, 14.4);
+      c.lineWidth = 2.6; c.stroke();
+      map.addImage(e.id, c.getImageData(0, 0, px, px), { pixelRatio: r });
+    });
+    const busArrows = (id, extra) => addSki(Object.assign({ id, type: 'symbol', source: 'shuttle-routes', minzoom: 13.4,
+      layout: Object.assign({ 'symbol-placement': 'line', 'symbol-spacing': 170,
+        'icon-image': ['concat', 'bus-arrow-', ['get', 'color']],
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 13.4, 0.7, 16, 1],
+        'icon-allow-overlap': true, 'icon-ignore-placement': true,
+        'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map' }, extra) },
+      extra['icon-rotate'] ? { filter: ['boolean', ['get', 'both'], false] } : {}));
+    busArrows('shuttle-arrows', {});
+    busArrows('shuttle-arrows-back', { 'icon-rotate': 180, 'icon-offset': [-40, 0] });   // offset: not on top of the forward ones
 
     addSki({ id: 'trail-casing', type: 'line', source: 'trails', filter: ['!', ['get', 'isLift']],
       layout: { 'line-cap': 'round', 'line-join': 'round' },
