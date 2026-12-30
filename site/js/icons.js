@@ -83,12 +83,22 @@ const ICONS = (() => {
     return n && siteIndex[n] && siteIndex[n].mono ? n : null;
   }
 
+  // Families drawn the other way round: a white-ish disc with a thin coloured edge and a coloured glyph
+  // (the owner's choice for the Free shuttles stops).
+  const INVERTED = new Set(['shuttles']);
+  const INV_FILL = '#F4F8FA';
+
   // Pinned places: their own emoji and colour, set by app.js (setPinned).
   const custom = {};
   const setCustom = (id, v) => { custom[id] = v; };
 
-  /** {glyph, kind: 'site'|'material'|'emoji', color} for a family/category. */
+  /** {glyph, kind: 'site'|'material'|'emoji', color, inv} for a family/category. */
   function look(family, category) {
+    const l = lookBase(family, category);
+    if (INVERTED.has(family)) l.inv = true;
+    return l;
+  }
+  function lookBase(family, category) {
     if (custom[category]) return { glyph: custom[category].emoji, kind: 'emoji', color: custom[category].color };
     if (FAMILY_ONLY.has(family)) category = null;
     const cat = meta.categories[category] || {};
@@ -111,7 +121,7 @@ const ICONS = (() => {
   }
 
   /** Key used as the map image id. */
-  const key = (l) => `${l.kind}:${l.glyph}|${l.color}`;
+  const key = (l) => `${l.kind}:${l.glyph}|${l.color}${l.inv ? '|inv' : ''}`;
 
   /** HTML badge (disc + white glyph) for lists and the detail view. */
   function badgeHTML(family, category, extraClass = '') {
@@ -119,7 +129,7 @@ const ICONS = (() => {
     const glyph = l.kind === 'site'
       ? `<img src="assets/icons/${l.glyph}.svg" alt="" class="si">`
       : l.kind === 'emoji' ? `<span class="em">${l.glyph}</span>` : `<span class="ms">${l.glyph}</span>`;
-    return `<span class="badge ${extraClass}" style="--c:${l.color}">${glyph}</span>`;
+    return `<span class="badge ${extraClass}${l.inv ? ' inv' : ''}" style="--c:${l.color}">${glyph}</span>`;
   }
 
   /** Icon for a layer chip: the site's colour icon when it has one. */
@@ -131,12 +141,12 @@ const ICONS = (() => {
         : `<span class="dot plain"><img src="assets/icons/${n}.svg" alt=""></span>`;
     }
     const l = look(family || group, null);
-    return `<span class="dot" style="--c:${l.color}">${l.kind === 'site' ? `<img src="assets/icons/${l.glyph}.svg" alt="" class="si">` : `<span class="ms">${l.glyph}</span>`}</span>`;
+    return `<span class="dot${l.inv ? ' inv' : ''}" style="--c:${l.color}">${l.kind === 'site' ? `<img src="assets/icons/${l.glyph}.svg" alt="" class="si">` : `<span class="ms">${l.glyph}</span>`}</span>`;
   }
 
-  /** Marker image: white ring, coloured disc, white glyph. */
+  /** Marker image: white ring, coloured disc, white glyph ("|inv": white-ish disc, coloured edge and glyph). */
   function makeImage(id, ratio) {
-    const [kg, color] = id.split('|');
+    const [kg, color, inv] = id.split('|');
     const [kind, glyph] = kg.split(':');
     const size = 30, px = Math.round(size * ratio);
     const cv = document.createElement('canvas'); cv.width = cv.height = px;
@@ -146,6 +156,7 @@ const ICONS = (() => {
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(c, c, c - 2, 0, Math.PI * 2); ctx.fill();
     ctx.shadowColor = 'transparent';
     ctx.fillStyle = color; ctx.beginPath(); ctx.arc(c, c, c - 4, 0, Math.PI * 2); ctx.fill();
+    if (inv) { ctx.fillStyle = INV_FILL; ctx.beginPath(); ctx.arc(c, c, c - 5.8, 0, Math.PI * 2); ctx.fill(); }
     if (kind === 'site' && siteImg[glyph]) {
       const s = 16; ctx.drawImage(siteImg[glyph], c - s / 2, c - s / 2, s, s);
     } else if (kind === 'emoji') {
@@ -153,7 +164,7 @@ const ICONS = (() => {
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(glyph, c, c + 1);
     } else {
-      ctx.fillStyle = '#fff'; ctx.font = `17px "${FONT}"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = inv ? color : '#fff'; ctx.font = `17px "${FONT}"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(glyph, c, c + 0.5);
     }
     return { width: px, height: px, data: ctx.getImageData(0, 0, px, px).data };

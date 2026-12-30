@@ -24,6 +24,8 @@ OUT = os.path.join(ROOT, "data_src", "shuttles.json")
 ROUTES_OUT = os.path.join(ROOT, "data_src", "shuttle_routes.json")
 SIMPLIFY_M = 4          # route lines are simplified to within this many metres
 FALLBACK_COLOR = "#0E7490"   # the layer's colour, for a line without route_color
+# Linked at the end of every stop's card (the owner's choice).
+MORE_URL = "https://www.lesgets.com/en/practical-information/transport-and-mobility/free-shuttles/"
 
 NETWORKS = {
     "morzine": {
@@ -306,7 +308,7 @@ def main():
                             "Stops in shuttles.json list their route keys. trips: each network's trip ids with "
                             "their line, heading and colour, for the live times. sched: each network's timetable as trip "
                             "patterns, for the card's next buses.",
-                   "built": today.isoformat(), "routes": routes, "trips": trips, "sched": sched}, fh, ensure_ascii=False, separators=(",", ":"))
+                   "built": today.isoformat(), "more": MORE_URL, "routes": routes, "trips": trips, "sched": sched}, fh, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(routes)} routes written to {os.path.relpath(ROUTES_OUT, ROOT)}")
 
 

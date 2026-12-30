@@ -790,11 +790,11 @@
   // per line in its card. The routes file is fetched the first time a stop is selected (the service
   // worker keeps it for offline use). setData runs only when the selected stop changes.
   let shuttleData = null, shuttleShown = null;
-  const linesEl = document.getElementById('dLines');
+  const linesEl = document.getElementById('dLines'), moreEl = document.getElementById('dMore');
   function showShuttleRoutes(id) {
     if (id === shuttleShown || !map.getSource('shuttle-routes')) return;
     shuttleShown = id;
-    linesEl.hidden = true;
+    linesEl.hidden = true; moreEl.hidden = true;
     liveBus(null);
     if (!id) { map.getSource('shuttle-routes').setData(emptyFC()); return; }
     if (!shuttleData) {
@@ -812,6 +812,10 @@
       linesEl.innerHTML = `<span class="lbl">${esc(t('detail.routesOnMap'))}</span>` + [...lines].map(([name, color]) => lineBadge(name, color)).join('');
       linesEl.hidden = !lines.size;
       liveBus(id, d, new Set(lines.keys()));
+      if (d.more) {   // a page about the shuttles, at the end of the card
+        moreEl.innerHTML = `<a href="${esc(d.more)}" target="_blank" rel="noopener">${esc(t('detail.shuttlesMore'))}<span class="ms">open_in_new</span></a>`;
+        moreEl.hidden = false;
+      }
     }).catch(() => { if (shuttleShown === id) shuttleShown = null; });
   }
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -823,7 +827,7 @@
   // Next buses on a shuttle stop's card, and the buses on the map. The card lists the next departures
   // from the timetable in shuttle_routes.json (black times), which works offline. While the card is open
   // and the page is visible, the location Worker (/bus, server/live-location/worker.js) is asked once,
-  // then every 30 s. It passes on the networks' live feed: predicted times (green) for buses already on
+  // then every 30 s. It passes on the networks' live feed: minutes until the bus comes (green) for buses already on
   // their trip, and where the buses are. The map shows the buses of the stop's lines. A tap on one says
   // how old its position is. Everything goes away when the card closes.
   const BUS_API = (() => {
@@ -898,16 +902,18 @@
       const tr = trips[x.trip];
       if (!tr) continue;
       const lp = paris(x.t * 1000), m = lp.min + (lp.day === now.day ? 0 : lp.day > now.day ? 1440 : -1440);
+      const wait = Math.max(0, Math.round((x.t - j.now) / 60));   // minutes until it comes
       const key = [' 1', ' 0', ' 2', ' live'].map((k) => x.trip + k).find((k) => rows.has(k) && Math.abs(rows.get(k).m - m) < 90);
       const o = key && rows.get(key);
-      if (o && (!o.live || m < o.m)) Object.assign(o, { m, live: true });
-      else if (!o) rows.set(x.trip + ' live', { h: tr[0], m, live: true });
+      if (o && (!o.live || m < o.m)) Object.assign(o, { m, live: true, wait });
+      else if (!o) rows.set(x.trip + ' live', { h: tr[0], m, live: true, wait });
     }
     const list = [...rows.values()].filter((r) => r.live || r.m >= now.min).sort((a, b) => a.m - b.m).slice(0, BUS_ROWS);
     busEl.innerHTML = `<p class="lbl">${esc(t('detail.busNext'))}</p>` + (list.length ? '<ul>' + list.map((r) => {
       const [line, heading, color] = d.heads[r.h], tm = clock(r.m);
       return `<li>${lineBadge(line, color)}<span class="hd">${esc(cap(heading))}</span>` +
-        `<span class="tm${r.live ? ' live' : ''}">${esc(r.m >= 1440 ? t('detail.busTomorrow', { time: tm }) : tm)}</span></li>`;
+        `<span class="tm${r.live ? ' live' : ''}">${esc(r.live ? (r.wait ? t('detail.busMin', { n: r.wait }) : t('detail.busNow'))
+          : r.m >= 1440 ? t('detail.busTomorrow', { time: tm }) : tm)}</span></li>`;
     }).join('') + '</ul>' : `<p class="none">${esc(t('detail.busNone'))}</p>`) + `<p class="note">${esc(t('detail.busNote'))}</p>`;
     busEl.hidden = false;
   }

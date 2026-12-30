@@ -436,6 +436,7 @@ def main():
         heads = sorted({tuple(v) for per in sr.get("trips", {}).values() for v in per.values()})
         idx = {h: i for i, h in enumerate(heads)}
         shuttle_routes["live"] = {e["id"]: [e["net"], e["gtfs_stops"]] for e in sh["stops"] if e.get("net")}
+        shuttle_routes["more"] = sr.get("more")   # a page about the shuttles, linked at the end of each stop's card
         shuttle_routes["heads"] = [list(h) for h in heads]
         shuttle_routes["trips"], shuttle_routes["pats"], shuttle_routes["svc"] = {}, {}, {}
         for net, per in sr.get("trips", {}).items():

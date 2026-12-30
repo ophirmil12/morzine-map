@@ -186,6 +186,7 @@ button { cursor: pointer; }
 .badge .ms { font-size: 20px; }
 .badge .em { font-size: 18px; line-height: 1; }   /* pinned places: their emoji */
 .badge.line { border-radius: 10px; }
+.badge.inv, .chip .dot.inv { background: #F4F8FA; color: var(--c); box-shadow: inset 0 0 0 2px var(--c); }   /* Free shuttles */
 
 .back {
   align-self: flex-start; border: 0; background: var(--bg-2); border-radius: 999px; padding: 6px 12px 6px 8px;
@@ -266,6 +267,9 @@ button { cursor: pointer; }
 .bus-live .hd { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bus-live .tm { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: #15202b; }
 .bus-live .tm.live { color: #13803f; }
+.more-link { margin: 0; font-size: 14px; }
+.more-link a { color: #0b6a83; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+.more-link .ms { font-size: 16px; }
 .bus-live .note { margin: 7px 0 0; color: var(--ink-2); font-size: 12px; line-height: 1.4; }
 
 /* "You are here" dot */

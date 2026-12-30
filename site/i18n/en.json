@@ -45,9 +45,12 @@
     "routesOnMap": "Bus lines on the map",
     "busNext": "Next buses",
     "busTomorrow": "tomorrow {time}",
+    "busMin": "{n} min",
+    "busNow": "now",
     "busNone": "No buses stop here in the next 24 hours.",
-    "busNote": "Green times are live from the buses' trackers. Black times are from the timetable.",
+    "busNote": "Green: minutes until the bus comes, live from its tracker. Black: the time in the timetable.",
     "busLineName": "Line {line}",
+    "shuttlesMore": "Free shuttles: lines, maps and timetables",
     "busAgeS": "Position from {n} s ago",
     "busAgeM": "Position from {n} min ago"
   },

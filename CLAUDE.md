@@ -109,10 +109,12 @@ whether it costs work on every frame, every move or every minute. If it does, fi
   line's own colour with a white edge, under the runs and lifts. Its card shows a coloured badge per line.
   The routes go away when the card closes. `site/data/shuttle_routes.json` is fetched only when the first
   stop is selected, and it is in the service worker's precache, so it works offline.
-  The card lists the next 6 buses: timetable times in black (worked out on the phone from the timetable in
-  `shuttle_routes.json`, so it works offline) and live times in green, from the location Worker's `/bus` (it
+  The card lists the next 6 buses: timetable clock times in black (worked out on the phone from the timetable in
+  `shuttle_routes.json`, so it works offline) and live minutes until the bus comes in green, from the location Worker's `/bus` (it
   passes on Pysae's live feed, which only has buses already on their trip). The same answer puts the buses of
   the stop's lines on the map, as tags in the line's colour. A tap on a bus says how old its position is.
+  The stop icons are white-ish with a teal edge and a teal bus (`INVERTED` in `site/js/icons.js`). Each stop's
+  card ends with a link to the lesgets.com free shuttles page (`MORE_URL` in `tools/shuttle_stops.py`).
 - **A tap on empty map closes the selected item's card**, the same as "Back to list".
 - **Three arrow styles must stay different:** lifts have open grey chevrons, ski runs solid triangles in the
   run's colour, and bus routes a disc in the line's colour with a white chevron (route lines are in travel order).
