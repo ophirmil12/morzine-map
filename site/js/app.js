@@ -253,6 +253,16 @@
     const open = ['!', ['boolean', ['get', 'closed'], false]];
     const notLift = ['all', ['!', ['get', 'isLift']], open];
 
+    // Shuttle routes of the selected stop (empty until a stop is selected, see showShuttleRoutes).
+    // Added first, so they sit under the pistes, lifts and points but over the base map.
+    map.addSource('shuttle-routes', { type: 'geojson', data: emptyFC() });
+    addSki({ id: 'shuttle-routes-casing', type: 'line', source: 'shuttle-routes',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#ffffff', 'line-opacity': 0.9, 'line-width': width(7) } });
+    addSki({ id: 'shuttle-routes', type: 'line', source: 'shuttle-routes',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['get', 'color'], 'line-width': width(3.6) } });
+
     addSki({ id: 'trail-casing', type: 'line', source: 'trails', filter: ['!', ['get', 'isLift']],
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': '#ffffff', 'line-opacity': 0.85, 'line-width': width(4) } });
@@ -684,13 +694,14 @@
     document.getElementById('dFacts').innerHTML = facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
     listView.hidden = true; detailView.hidden = false; detailView.scrollTop = 0;
     highlight(id);
+    showShuttleRoutes(p.family === 'shuttles' ? id : null);
     setSheet('half');          // phones: open part way; slide up for the rest
     if (fly) zoomTo(r);
     const u = new URL(location.href); u.searchParams.set('id', id); history.replaceState(null, '', u);
   }
 
   function closeDetail() {
-    state.selected = null; highlight(null);
+    state.selected = null; highlight(null); showShuttleRoutes(null);
     detailView.hidden = true; listView.hidden = false;
     const u = new URL(location.href); u.searchParams.delete('id'); history.replaceState(null, '', u);
     renderList();
@@ -725,6 +736,36 @@
     map.getSource('selected-point').setData(r && !r.isLine
       ? { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: r.p.point } }] }
       : emptyFC());
+  }
+
+  // A selected shuttle stop shows the routes of the lines that board there, and a coloured badge
+  // per line in its card. The routes file is fetched the first time a stop is selected (the service
+  // worker keeps it for offline use). setData runs only when the selected stop changes.
+  let shuttleData = null, shuttleShown = null;
+  const linesEl = document.getElementById('dLines');
+  function showShuttleRoutes(id) {
+    if (id === shuttleShown || !map.getSource('shuttle-routes')) return;
+    shuttleShown = id;
+    linesEl.hidden = true;
+    if (!id) { map.getSource('shuttle-routes').setData(emptyFC()); return; }
+    if (!shuttleData) {
+      shuttleData = fetch('data/shuttle_routes.json').then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); });
+      shuttleData.catch(() => { shuttleData = null; });   // try again on the next stop
+    }
+    shuttleData.then((d) => {
+      if (shuttleShown !== id) return;   // another item was selected meanwhile
+      const keys = new Set(d.stops[id] || []);
+      const features = d.features.filter((f) => keys.has(f.properties.k));
+      // Later features draw on top: reversed, the main day lines cover the night and park and ride shuttles.
+      map.getSource('shuttle-routes').setData({ type: 'FeatureCollection', features: features.slice().reverse() });
+      const lines = new Map();
+      for (const f of features) lines.set(f.properties.line, f.properties.color);
+      linesEl.innerHTML = `<span class="lbl">${esc(t('detail.routesOnMap'))}</span>` + [...lines].map(([name, color]) => {
+        const c = parseInt(color.slice(1), 16), lum = 0.299 * (c >> 16) + 0.587 * ((c >> 8) & 255) + 0.114 * (c & 255);
+        return `<span class="lb" style="background:${color};color:${lum > 160 ? '#15202b' : '#fff'}">${esc(name[0].toUpperCase() + name.slice(1))}</span>`;
+      }).join('');
+      linesEl.hidden = !lines.size;
+    }).catch(() => { if (shuttleShown === id) shuttleShown = null; });
   }
 
   // ------------------------------------------------------------------ map events

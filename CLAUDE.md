@@ -100,6 +100,10 @@ whether it costs work on every frame, every move or every minute. If it does, fi
 - **Lifts:** grey direction arrows and grey name labels along the lines.
 - **Ski runs:** solid arrowheads in the run's colour point downhill (grey on closed runs). Nearly level runs
   and snowshoe routes get none. They must stay different from the lifts' open chevrons.
+- **Free shuttles:** a selected stop shows the routes of every line that can be boarded there, in each
+  line's own colour with a white edge, under the runs and lifts. Its card shows a coloured badge per line.
+  The routes go away when the card closes. `site/data/shuttle_routes.json` is fetched only when the first
+  stop is selected, and it is in the service worker's precache, so it works offline.
 - **Home screen:** `site/manifest.webmanifest` (Android) and the apple-* tags in `index.html`
   (iPhone), named "Morzine Map", skier icon on the logo navy. `tools/make_app_icons.py` redraws the icons.
 - **Live status colours:** closed lines are grey and dashed. The update time is green under 10
@@ -138,7 +142,10 @@ whether it costs work on every frame, every move or every minute. If it does, fi
   - `shuttles.json`: the Free shuttles group (Morzine, Montriond and Les Gets stops, timetables in the
     descriptions). Made by `tools/shuttle_stops.py` from the networks' GTFS feeds on Pysae. The timetables
     start on the day the tool runs, so rerun it (then the fetch script) when the networks change their times
-    or for a new season.
+    or for a new season. Each stop lists the keys of the routes that board there (`routes`).
+  - `shuttle_routes.json`: the bus routes, also made by `tools/shuttle_stops.py`: one line per line and path
+    (the feeds' `shapes.txt`), in the line's colour, simplified to 4 m. The fetch script turns it into
+    `site/data/shuttle_routes.json` (the routes plus a stop id to route keys map).
   - `ski_descriptions_en.json`: piste and lift texts
   - `ski_fixes_2027.json`: lift and piste changes for winter 2026-27
   - `lift_bottoms.json`: bottom station of each lift (made by `tools/lift_bottoms.py` from the

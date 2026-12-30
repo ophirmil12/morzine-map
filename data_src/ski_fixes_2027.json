@@ -1,5 +1,5 @@
 {
- "_about": "Corrections to the office's piste and lift data for winter 2026-27, applied by tools/fetch_site_data.py after the download. remove: ids gone this winter. geometry: new line for an id, from an OpenStreetMap way (lifts run bottom to top, pistes top to bottom, as OSM draws them; set reverse to flip). rename and category: fixes to the office record. add: items missing from the office data, with ids osm-way-<id>. Lines are fetched once from the OpenStreetMap API and cached in cache/osm/. The marker of a re-drawn or added item goes to the start of its new line.",
+ "_about": "Corrections to the office's piste and lift data for winter 2026-27, applied by tools/fetch_site_data.py after the download. remove: ids gone this winter. geometry: new line for an id, from an OpenStreetMap way (osm_way) or several ways joined in order (osm_ways) (lifts run bottom to top, pistes top to bottom, as OSM draws them; set reverse to flip). rename and category: fixes to the office record. add: items missing from the office data, with ids osm-way-<id>. Lines are fetched once from the OpenStreetMap API and cached in cache/osm/. The marker of a re-drawn or added item goes to the start of its new line.",
  "checked": "2026-11-25",
  "remove": [
   {
@@ -79,6 +79,20 @@
     "https://www.openstreetmap.org/way/32344720",
     "https://solegets.com/2026/11/25/remodelage-de-la-piste-de-la-renardiere/",
     "https://en.morzine-avoriaz.com/app/uploads/2024/06/dlmorzine-planlegendeh2026-2027-bd.pdf"
+   ]
+  },
+  {
+   "id": "0c19c977-6798-4fb4-9401-a566ec08ad86",
+   "name": "BLEUET",
+   "osm_ways": [
+    1469844241,
+    693056544
+   ],
+   "reason": "The office line was a flat 5 km track along the Morzine valley that follows no ski run, so the real Bleuet was missing and Cyclamen and Jonction Bleuet ended in the open. Les Gets gives Bleuet as a blue run of 2,753 m on the Chavannes side, reached by the Chavannes Express chairlift, from 1,495 m to 1,255 m. OSM draws it as two ways (1,491 m to 1,403 m, then down to 1,247 m), joined here.",
+   "sources": [
+    "https://explore.lesgets.com/fr/itineraires/bleuet",
+    "https://www.openstreetmap.org/way/1469844241",
+    "https://www.openstreetmap.org/way/693056544"
    ]
   }
  ],

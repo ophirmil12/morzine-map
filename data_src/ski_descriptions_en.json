@@ -2259,16 +2259,18 @@
  },
  "0c19c977-6798-4fb4-9401-a566ec08ad86": {
   "name": "BLEUET",
-  "description": "This blue run drops from 1,180 m to 980 m over 5.0 km. It is mostly flat.",
+  "description": "This blue run drops from 1,495 m to 1,255 m over 2.8 km. It starts at the top of the Chavannes Express chairlift and winds through the forest past mountain chalets.",
   "facts": {
-   "length_m": 5000,
-   "length_source": "map",
-   "top_m": 1180,
-   "bottom_m": 980,
-   "alt_source": "map",
+   "length_m": 2753,
+   "length_source": "explore.lesgets.com",
+   "top_m": 1495,
+   "bottom_m": 1255,
+   "alt_source": "explore.lesgets.com",
    "level": "blue"
   },
-  "sources": []
+  "sources": [
+   "https://explore.lesgets.com/fr/itineraires/bleuet"
+  ]
  },
  "c107d729-7385-4c54-b827-899a6ce3b95d": {
   "name": "BLUE VELVET",
@@ -2409,7 +2411,7 @@
  },
  "598c66ea-47fa-479d-a66f-88c92bad482a": {
   "name": "CAMPANULE",
-  "description": "This blue run drops from 1,630 m to 1,440 m over 740 m.",
+  "description": "This blue run drops from 1,630 m to 1,440 m over 740 m. You reach it from the La Rosta chairlift, and the start has a fine view of the Mont Blanc range.",
   "facts": {
    "length_m": 740,
    "length_source": "explore.lesgets.com",
@@ -2420,7 +2422,8 @@
   },
   "sources": [
    "https://www.openstreetmap.org/way/100501829",
-   "https://explore.lesgets.com/fr/itineraires/campanule"
+   "https://explore.lesgets.com/fr/itineraires/campanule",
+   "https://www.lesgets.com/en/madeinlesgets-en/ski/selection-of-unmissable-slopes-in-the-les-gets-area/"
   ]
  },
  "cf85141e-d5ef-465f-b9a1-8a6c533d118e": {
@@ -3299,7 +3302,7 @@
  },
  "7b60db36-47ed-439e-8f00-8b9807bd0ac1": {
   "name": "LIEVRE",
-  "description": "This red run drops from 1,740 m to 1,370 m over 1.6 km. It is usually left ungroomed and starts at the top of the Planeys chairlift.",
+  "description": "This red run drops from 1,740 m to 1,370 m over 1.6 km. It is usually left ungroomed and starts at the top of the Planeys chairlift. The ground rolls and changes a lot on the way down.",
   "facts": {
    "length_m": 1600,
    "length_source": "explore.lesgets.com",
@@ -3310,7 +3313,8 @@
   },
   "sources": [
    "https://www.openstreetmap.org/way/53180785",
-   "https://explore.lesgets.com/fr/itineraires/lievre"
+   "https://explore.lesgets.com/fr/itineraires/lievre",
+   "https://www.lesgets.com/en/madeinlesgets-en/ski/selection-of-unmissable-slopes-in-the-les-gets-area/"
   ]
  },
  "71be0e2a-23a3-4fee-80b5-335ac5310e79": {
@@ -3795,7 +3799,7 @@
  },
  "2aa9c9b8-c08c-4f73-a8e2-28a613b2beed": {
   "name": "OURSON",
-  "description": "This blue run drops from 1,740 m to 1,530 m over 960 m. It runs from the top of the Planeys chairlift down to the Pointe du Chéry chairlift.",
+  "description": "This blue run drops from 1,740 m to 1,530 m over 960 m. It runs from the top of the Planeys chairlift down to the Pointe du Chéry chairlift. It is the only blue run on Mont Chéry apart from short link paths.",
   "facts": {
    "length_m": 960,
    "length_source": "explore.lesgets.com",
@@ -3806,7 +3810,8 @@
   },
   "sources": [
    "https://www.openstreetmap.org/way/53181064",
-   "https://explore.lesgets.com/fr/itineraires/ourson"
+   "https://explore.lesgets.com/fr/itineraires/ourson",
+   "https://www.lesgets.com/en/madeinlesgets-en/ski/selection-of-unmissable-slopes-in-the-les-gets-area/"
   ]
  },
  "daec4607-1e9d-4714-ba8e-8a4a9a580e44": {
@@ -3873,7 +3878,7 @@
  },
  "afc50f39-2e1d-468b-b1e0-04fe52468c30": {
   "name": "PISTE 64",
-  "description": "This green run drops from 1,600 m to 1,490 m over 990 m. It starts at the top of the Mouille au Roi drag lift.",
+  "description": "This green run drops from 1,600 m to 1,490 m over 990 m. It starts at the top of the Mouille au Roi drag lift. It is named after the very mild winter of 1964, when it was the only run in Les Gets. Locals kept it open by bringing in snow by truck and even in dustbins.",
   "facts": {
    "length_m": 990,
    "length_source": "explore.lesgets.com",
@@ -3884,7 +3889,8 @@
   },
   "sources": [
    "https://www.openstreetmap.org/way/1475367261",
-   "https://explore.lesgets.com/fr/itineraires/piste-64"
+   "https://explore.lesgets.com/fr/itineraires/piste-64",
+   "https://www.lesgets.com/en/madeinlesgets-en/ski/selection-of-unmissable-slopes-in-the-les-gets-area/"
   ]
  },
  "1748bbfa-7e1a-4a8b-a7c0-8b1604a196bd": {
@@ -4254,7 +4260,7 @@
  },
  "7ce678ff-e930-4b99-82d6-9e185a08e180": {
   "name": "SAUTENAILLES",
-  "description": "This red run drops from 1,710 m to 1,410 m over 1.4 km. It ends at the Rosta chairlift and is steep in places.",
+  "description": "This red run drops from 1,710 m to 1,410 m over 1.4 km. It ends at the Rosta chairlift and is steep in places. You reach it from the Ranfoilly chairlift. Its bumps and rolls are great for small jumps.",
   "facts": {
    "length_m": 1400,
    "length_source": "explore.lesgets.com",
@@ -4265,7 +4271,8 @@
   },
   "sources": [
    "https://www.openstreetmap.org/way/53183255",
-   "https://explore.lesgets.com/fr/itineraires/sautenailles"
+   "https://explore.lesgets.com/fr/itineraires/sautenailles",
+   "https://www.lesgets.com/en/madeinlesgets-en/ski/selection-of-unmissable-slopes-in-the-les-gets-area/"
   ]
  },
  "19594dd9-f7dc-486e-a545-c60572eac521": {
@@ -4742,7 +4749,7 @@
  },
  "9ca427d9-87e4-4c32-8fa6-2f4be97f9c71": {
   "name": "YETI",
-  "description": "This black run drops from 1,660 m to 1,400 m over 830 m. It has moguls and starts at the top of the Rosta chairlift.",
+  "description": "This black run drops from 1,660 m to 1,400 m over 830 m. It is full of moguls and runs right under the Rosta chairlift, so this is where skiers show off.",
   "facts": {
    "length_m": 830,
    "length_source": "explore.lesgets.com",
@@ -4753,7 +4760,8 @@
   },
   "sources": [
    "https://www.openstreetmap.org/way/53183263",
-   "https://explore.lesgets.com/fr/itineraires/yeti"
+   "https://explore.lesgets.com/fr/itineraires/yeti",
+   "https://www.lesgets.com/en/madeinlesgets-en/ski/selection-of-unmissable-slopes-in-the-les-gets-area/"
   ]
  },
  "99a80c6d-7adf-415b-8034-7bdb52c16f78": {

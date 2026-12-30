@@ -15,7 +15,7 @@
  *
  * Bump VERSION to throw away every cached app file (tiles are kept).
  */
-const VERSION = 'v23';
+const VERSION = 'v24';
 const APP_CACHE = `app-${VERSION}`;
 const TILE_CACHE = 'tiles-v1';
 const LIB_CACHE = 'libs-v1';
@@ -30,7 +30,7 @@ const APP_FILES = [
   './', 'index.html', 'css/app.css', 'css/share.css', 'sw.js',
   'js/basemap.js', 'js/i18n.js', 'js/icons.js', 'js/live.js', 'js/share.js', 'js/weather.js', 'js/places.js', 'js/app.js',
   'style/base.json', 'i18n/languages.json', 'i18n/en.json',
-  'data/trails.json', 'data/pois.json', 'data/categories.json', 'data/content/en.json',
+  'data/trails.json', 'data/pois.json', 'data/categories.json', 'data/content/en.json', 'data/shuttle_routes.json',
   'assets/logo.svg', 'assets/icons/index.json', 'tiles/dem/metadata.json',
   'manifest.webmanifest', 'assets/app/icon-192.png', 'assets/app/icon-512.png', 'assets/app/icon-maskable-512.png',
   'assets/app/apple-touch-icon.png'

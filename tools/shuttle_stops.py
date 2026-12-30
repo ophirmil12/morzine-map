@@ -8,6 +8,9 @@ All of them are free (morzine-avoriaz.com, lesgets.com, valleedaulps.com).
 The layer is on when the map opens. Writes data_src/shuttles.json: one entry per stop, with its position, a name and a description
 that holds the timetable from the build day to the end of the season. tools/fetch_site_data.py
 adds those stops to site/data/. Stops on both sides of a road become one stop.
+Also writes data_src/shuttle_routes.json: the path of each line (from the feeds' shapes.txt), simplified,
+in the line's colour. Each stop lists the routes whose buses call at it ("routes"), and the map draws
+them when the stop is selected.
 
     python tools/shuttle_stops.py            (uses cache/gtfs/ when it is there)
     python tools/shuttle_stops.py --refresh  (downloads the timetables again)
@@ -18,6 +21,9 @@ import collections, csv, datetime, io, json, math, os, re, sys, unicodedata, url
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "cache", "gtfs")
 OUT = os.path.join(ROOT, "data_src", "shuttles.json")
+ROUTES_OUT = os.path.join(ROOT, "data_src", "shuttle_routes.json")
+SIMPLIFY_M = 4          # route lines are simplified to within this many metres
+FALLBACK_COLOR = "#0E7490"   # the layer's colour, for a line without route_color
 
 NETWORKS = {
     "morzine": {
@@ -74,6 +80,36 @@ def clean_name(raw):
 def metres(a, b):
     dx = (a[0] - b[0]) * 111320 * math.cos(math.radians(a[1]))
     return math.hypot(dx, (a[1] - b[1]) * 110540)
+
+
+def simplify(pts, tol):
+    """Douglas-Peucker on (lon, lat) points, with the tolerance in metres."""
+    if len(pts) < 3:
+        return pts
+    k = math.cos(math.radians(pts[0][1]))
+    xy = [(p[0] * 111320 * k, p[1] * 110540) for p in pts]
+    keep, stack = {0, len(pts) - 1}, [(0, len(pts) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (ax, ay), (bx, by) = xy[a], xy[b]
+        dx, dy = bx - ax, by - ay
+        seg = dx * dx + dy * dy
+        best, far = -1.0, None
+        for i in range(a + 1, b):
+            px, py = xy[i]
+            t = 0 if seg == 0 else max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / seg))
+            d = math.hypot(px - ax - t * dx, py - ay - t * dy)
+            if d > best:
+                best, far = d, i
+        if far is not None and best > tol:
+            keep.add(far)
+            stack += [(a, far), (far, b)]
+    return [pts[i] for i in sorted(keep)]
+
+
+def colour(raw):
+    raw = (raw or "").strip().lstrip("#")
+    return "#" + raw.upper() if re.fullmatch(r"[0-9A-Fa-f]{6}", raw) else FALLBACK_COLOR
 
 
 def service_days(g, start):
@@ -142,7 +178,7 @@ def join_words(words):
 def build(key, refresh, start):
     net, g = NETWORKS[key], feed(key, refresh)
     stops = {s["stop_id"]: s for s in g["stops"]}
-    routes = {r["route_id"]: r for r in g["routes"]}
+    route_info = {r["route_id"]: r for r in g["routes"]}
     days = service_days(g, start)
     by_trip = collections.defaultdict(list)
     for r in g["stop_times"]:
@@ -150,11 +186,14 @@ def build(key, refresh, start):
 
     # Departures per GTFS stop: (line, heading) -> date -> [minutes]
     deps = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(list)))
+    used = collections.defaultdict(set)   # (route_id, shape_id) -> GTFS stops its counted trips call at
     for t in g["trips"]:
         if t["route_id"] in net["skip_routes"] or not days.get(t["service_id"]):
             continue
         line = net["lines"][t["route_id"]]
         seq = sorted(by_trip[t["trip_id"]], key=lambda r: int(r["stop_sequence"]))
+        if t.get("shape_id"):
+            used[(t["route_id"], t["shape_id"])].update(r["stop_id"] for r in seq[:-1])   # where it can be boarded
         first, last = clean_name(stops[seq[0]["stop_id"]]["stop_name"]), clean_name(stops[seq[-1]["stop_id"]]["stop_name"])
         if first == last:
             heading = f"loop via {net['via'][line]}" if line in net["via"] else "loop"
@@ -174,6 +213,30 @@ def build(key, refresh, start):
                 grp["members"].append((pos, name)); grp["ids"].append(sid); break
         else:
             groups.append({"members": [(pos, name)], "ids": [sid]})
+
+    # Route lines: one per line and path actually used, simplified. The same line on the same path
+    # (either way round) is kept once.
+    pts = collections.defaultdict(list)
+    for p in g.get("shapes", []):
+        pts[p["shape_id"]].append((int(p["shape_pt_sequence"]), float(p["shape_pt_lon"]), float(p["shape_pt_lat"])))
+    line_order = list(net["lines"].values())
+    routes, seen_geom, stop_routes = [], {}, collections.defaultdict(set)
+    for route_id, shape_id in sorted(used, key=lambda rs: (line_order.index(net["lines"][rs[0]]), rs[1])):
+        if not pts.get(shape_id):
+            continue
+        line = net["lines"][route_id]
+        coords = [[round(x, 5), round(y, 5)] for x, y in simplify([(x, y) for _, x, y in sorted(pts[shape_id])], SIMPLIFY_M)]
+        coords = [c for i, c in enumerate(coords) if i == 0 or c != coords[i - 1]]
+        geom = (line, tuple(map(tuple, coords)))
+        rkey = seen_geom.get(geom) or seen_geom.get((line, geom[1][::-1]))
+        if not rkey:
+            rkey = f"{key[0]}{len(routes) + 1}"
+            seen_geom[geom] = rkey
+            routes.append({"key": rkey, "network": net["label"], "line": line, "shape": shape_id,
+                           "color": colour(route_info[route_id].get("route_color")), "coords": coords})
+        for sid in used[(route_id, shape_id)]:
+            stop_routes[sid].add(rkey)
+    rank = {r["key"]: i for i, r in enumerate(routes)}
 
     out = []
     for grp in groups:
@@ -212,7 +275,8 @@ def build(key, refresh, start):
         slug = re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
         out.append({"id": f"shuttle-{key}-{slug}", "network": net["label"], "lon": round(lon, 6),
                     "lat": round(lat, 6), "name": f"{name} shuttle stop", "village": village, "lines": lines,
-                    "description": "\n\n".join(parts), "gtfs_stops": sorted(grp["ids"])})
+                    "description": "\n\n".join(parts), "gtfs_stops": sorted(grp["ids"]),
+                    "routes": sorted(set().union(*(stop_routes[i] for i in grp["ids"])), key=rank.get)})
     # Two different places with the same name get a number.
     seen = collections.Counter()
     if key == "morzine":   # Montriond's own stops get their own ids
@@ -223,15 +287,17 @@ def build(key, refresh, start):
         seen[s["id"]] += 1
         if seen[s["id"]] > 1:
             s["id"] += f"-{seen[s['id']]}"
-    return out
+    return out, routes
 
 
 def main():
     refresh = "--refresh" in sys.argv
     today = datetime.date.today()
-    stops = []
+    stops, routes = [], []
     for key in NETWORKS:
-        stops += build(key, refresh, today)
+        st, rt = build(key, refresh, today)
+        stops += st
+        routes += rt
     names = collections.Counter(s["name"] for s in stops)
     for s in stops:   # the same name in two villages: say which
         if names[s["name"]] > 1:
@@ -251,6 +317,12 @@ def main():
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1)
     print(f"{len(stops)} stops written to {os.path.relpath(OUT, ROOT)}")
+    with open(ROUTES_OUT, "w", encoding="utf-8") as fh:
+        json.dump({"about": "Shuttle route lines, made by tools/shuttle_stops.py from the networks' GTFS shapes. "
+                            f"One per line and path used by the timetables, simplified to {SIMPLIFY_M} m. "
+                            "Stops in shuttles.json list their route keys.",
+                   "built": today.isoformat(), "routes": routes}, fh, ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(routes)} routes written to {os.path.relpath(ROUTES_OUT, ROOT)}")
 
 
 if __name__ == "__main__":

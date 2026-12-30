@@ -17,7 +17,8 @@ Events are skipped: they go out of date quickly.
 Hand-made overlays from data_src/: mountain_food.json (restaurant group),
 ski_fixes_2027.json (lifts and pistes changed since the office data, lines from OSM),
 snowparks.json (snow park group), toilets.json (toilets group, with places from OSM),
-shuttles.json (free shuttle stops, from tools/shuttle_stops.py), lift_bottoms.json and
+shuttles.json and shuttle_routes.json (free shuttle stops and their bus routes, from
+tools/shuttle_stops.py), lift_bottoms.json and
 piste_tops.json (line directions, from tools/lift_bottoms.py and tools/piste_tops.py)
 and ski_descriptions_en.json (piste and lift texts).
 """
@@ -204,10 +205,18 @@ def osm_ways(way_ids):
 
 def apply_ski_fixes(fix, trails, content):
     """Apply data_src/ski_fixes_2027.json: remove, re-draw, rename, re-categorise and add items."""
-    lines = osm_ways({e["osm_way"] for sec in ("geometry", "add") for e in fix.get(sec, [])})
+    lines = osm_ways({w for sec in ("geometry", "add") for e in fix.get(sec, [])
+                      for w in (e["osm_ways"] if "osm_ways" in e else [e["osm_way"]])})
 
     def osm_line(e):
-        line = lines[e["osm_way"]][::-1] if e.get("reverse") else lines[e["osm_way"]]
+        # osm_ways: several ways joined in the given order, each turned to continue the one before.
+        line = []
+        for w in (e["osm_ways"] if "osm_ways" in e else [e["osm_way"]]):
+            part = lines[w]
+            if line and part[-1] == line[-1]:
+                part = part[::-1]
+            line += part[1:] if line and part[0] == line[-1] else part
+        line = line[::-1] if e.get("reverse") else line
         return clean_lines({"type": "LineString", "coordinates": line})
 
     by_id = {f["properties"]["id"]: f for f in trails}
@@ -404,6 +413,21 @@ def main():
         fams[sh["family"]] = {"code": sh["family"], "color": sh["color"], "icon": sh["icon"], "label": sh["label"]}
         print("shuttle stops:", len(sh["stops"]), "timetables built", sh["built"])
 
+    # Shuttle route lines, drawn when a stop is selected. The map loads this file only then.
+    # One FeatureCollection of routes, plus "stops": stop id -> keys of the routes that board there.
+    shuttle_routes = None
+    sr_path = os.path.join(ROOT, "data_src", "shuttle_routes.json")
+    if os.path.exists(sh_path) and os.path.exists(sr_path):
+        with open(sr_path, encoding="utf-8") as fh:
+            sr = json.load(fh)
+        shuttle_routes = {
+            "type": "FeatureCollection",
+            "features": [{"type": "Feature", "properties": {"k": r["key"], "line": r["line"], "color": r["color"]},
+                          "geometry": {"type": "LineString", "coordinates": r["coords"]}} for r in sr["routes"]],
+            "stops": {e["id"]: e["routes"] for e in sh["stops"] if e.get("routes")},
+        }
+        print("shuttle routes:", len(sr["routes"]))
+
     # Pinned places (the House and others) are not built here: they live in the location Worker's
     # database and are edited on the admin page (server/live-location/, site/js/places.js).
 
@@ -481,6 +505,8 @@ def main():
     dump({"type": "FeatureCollection", **src, "features": trails}, "trails.json")
     dump({"type": "FeatureCollection", **src, "features": pois}, "pois.json")
     dump(meta, "categories.json", compact=False)
+    if shuttle_routes:
+        dump(shuttle_routes, "shuttle_routes.json")
 
     # The site ships English only. Items with no English text keep their French name
     # (mostly proper nouns) and are listed in cold_storage/untranslated_en.json.

@@ -41,7 +41,8 @@
     "difficulty": "Difficulty",
     "type": "Type",
     "season": "Open in",
-    "length": "Length"
+    "length": "Length",
+    "routesOnMap": "Bus lines on the map"
   },
   "map": {
     "3d": "3D",
