@@ -388,7 +388,7 @@ def main():
         print("toilets:", sum(f["properties"]["family"] == wc["family"] for f in pois))
 
     # Free shuttle stops (Morzine, Montriond and Les Gets), with their timetables in the description.
-    # Made by tools/shuttle_stops.py from the networks' published timetables. Off when the map opens.
+    # Made by tools/shuttle_stops.py from the networks' published timetables. On when the map opens.
     sh_path = os.path.join(ROOT, "data_src", "shuttles.json")
     if os.path.exists(sh_path):
         with open(sh_path, encoding="utf-8") as fh:

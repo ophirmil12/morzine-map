@@ -41,7 +41,7 @@
   const CLOSED_COLOR = '#a3acb5';   // lifts and pistes closed right now (live status)
 
   // Layers shown when the map opens, per season; the others start switched off.
-  const DEFAULT_ON = { winter: ['pistes', 'lifts', 'snowparks', 'mountain_restaurants', 'toilets', 'pinned'], summer: ['lifts', 'mtb'] };
+  const DEFAULT_ON = { winter: ['pistes', 'lifts', 'snowparks', 'mountain_restaurants', 'toilets', 'shuttles', 'pinned'], summer: ['lifts', 'mtb'] };
 
   // ------------------------------------------------------------------ state
   const qs = new URLSearchParams(location.search);

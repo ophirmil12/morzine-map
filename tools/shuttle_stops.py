@@ -5,7 +5,7 @@ The networks publish their timetables through Pysae, the live-tracking app they 
   Les Gets Bus (lines A to E, the night shuttle and the park-and-ride shuttle)
 All of them are free (morzine-avoriaz.com, lesgets.com, valleedaulps.com).
 
-Writes data_src/shuttles.json: one entry per stop, with its position, a name and a description
+The layer is on when the map opens. Writes data_src/shuttles.json: one entry per stop, with its position, a name and a description
 that holds the timetable from the build day to the end of the season. tools/fetch_site_data.py
 adds those stops to site/data/. Stops on both sides of a road become one stop.
 
