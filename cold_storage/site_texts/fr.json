@@ -3291,6 +3291,546 @@
   "osm-node-11378688671": {
    "name": "Toilets at the bottom of the Fornet chairlift",
    "description": ""
+  },
+  "shuttle-lesgets-athena": {
+   "name": "Athéna shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-cabinet-medical": {
+   "name": "Cabinet Médical shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-chantemerle": {
+   "name": "Chantemerle shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-descente-du-lac": {
+   "name": "Descente du lac shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-la-charniaz": {
+   "name": "La Charniaz shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-la-combe": {
+   "name": "La Combe shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-la-corderie": {
+   "name": "La Corderie shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-la-culaz": {
+   "name": "La Culaz shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-la-fruitiere": {
+   "name": "La Fruitière shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-la-grange-neuve": {
+   "name": "La Grange Neuve shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-la-raggia": {
+   "name": "La Raggia shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-la-rappe": {
+   "name": "La Rappe shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-la-vouagere": {
+   "name": "La Vouagère shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-lassare": {
+   "name": "Lassare shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-benevy": {
+   "name": "Le Benevy shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-bouchet": {
+   "name": "Le Bouchet shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-bouquetin": {
+   "name": "Le Bouquetin shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-char-rond": {
+   "name": "Le Char Rond shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-chateau": {
+   "name": "Le Château shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-cry": {
+   "name": "Le Cry shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-golf": {
+   "name": "Le Golf shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-gros-fayard": {
+   "name": "Le Gros Fayard shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-labrador": {
+   "name": "Le Labrador shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-lac-ecoles": {
+   "name": "Le Lac - Ecoles shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-lavay": {
+   "name": "Le Lavay shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-lery": {
+   "name": "Le Léry shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-nant": {
+   "name": "Le Nant shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-plan-bodit": {
+   "name": "Le Plan Bodit shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-plan-des-chenus": {
+   "name": "Le Plan des Chenus shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-plan-fert": {
+   "name": "Le Plan Fert shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-pont-des-nants": {
+   "name": "Le Pont des Nants shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-le-rocher": {
+   "name": "Le Rocher shuttle stop, Les Gets",
+   "description": ""
+  },
+  "shuttle-lesgets-le-tour": {
+   "name": "Le Tour shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-les-clos": {
+   "name": "Les Clos shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-les-cornuts": {
+   "name": "Les Cornuts shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-les-crettets": {
+   "name": "Les Crettets shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-les-folliets": {
+   "name": "Les Folliets shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-les-grains-d-or": {
+   "name": "Les Grains d'Or shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-les-granges": {
+   "name": "Les Granges shuttle stop, Les Gets",
+   "description": ""
+  },
+  "shuttle-lesgets-les-hotelieres": {
+   "name": "Les Hôtelières shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-les-metrallins": {
+   "name": "Les Métrallins shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-les-periades": {
+   "name": "Les Périades shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-les-perrieres": {
+   "name": "Les Perrières shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-les-pesses": {
+   "name": "Les Pesses shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-les-plans": {
+   "name": "Les Plans shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-les-puthays": {
+   "name": "Les Puthays shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-magy": {
+   "name": "Magy shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-moudon": {
+   "name": "Moudon shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-musee": {
+   "name": "Musée shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-parking-des-plans": {
+   "name": "Parking des Plans shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-parking-perrieres": {
+   "name": "Parking Perrières shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-pont-arpettaz": {
+   "name": "Pont Arpettaz shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-route-de-gibannaz": {
+   "name": "Route de Gibannaz shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-sommet-des-chavannes": {
+   "name": "Sommet des Chavannes shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-tc-chavannes": {
+   "name": "TC Chavannes shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-tc-mont-chery": {
+   "name": "TC Mont-Chéry shuttle stop",
+   "description": ""
+  },
+  "shuttle-lesgets-tennis": {
+   "name": "Tennis shuttle stop",
+   "description": ""
+  },
+  "shuttle-montriond-ardent": {
+   "name": "Ardent shuttle stop",
+   "description": ""
+  },
+  "shuttle-montriond-bout-du-lac": {
+   "name": "Bout du Lac shuttle stop",
+   "description": ""
+  },
+  "shuttle-montriond-cascade-d-ardent": {
+   "name": "Cascade d'Ardent shuttle stop",
+   "description": ""
+  },
+  "shuttle-montriond-chez-les-neuraz": {
+   "name": "Chez les Neuraz shuttle stop",
+   "description": ""
+  },
+  "shuttle-montriond-cimetiere": {
+   "name": "Cimetière shuttle stop",
+   "description": ""
+  },
+  "shuttle-montriond-l-ele": {
+   "name": "L'Elé shuttle stop",
+   "description": ""
+  },
+  "shuttle-montriond-la-ranche": {
+   "name": "La Ranche shuttle stop",
+   "description": ""
+  },
+  "shuttle-montriond-lac-de-montriond": {
+   "name": "Lac de Montriond shuttle stop",
+   "description": ""
+  },
+  "shuttle-montriond-lavanchy": {
+   "name": "Lavanchy shuttle stop",
+   "description": ""
+  },
+  "shuttle-montriond-le-cret": {
+   "name": "Le Crêt shuttle stop, Montriond",
+   "description": ""
+  },
+  "shuttle-montriond-le-pas": {
+   "name": "Le Pas shuttle stop",
+   "description": ""
+  },
+  "shuttle-montriond-le-pre": {
+   "name": "Le Pré shuttle stop",
+   "description": ""
+  },
+  "shuttle-montriond-les-granges": {
+   "name": "Les Granges shuttle stop, Montriond",
+   "description": ""
+  },
+  "shuttle-montriond-mairie": {
+   "name": "Mairie shuttle stop, Montriond",
+   "description": ""
+  },
+  "shuttle-montriond-rond-point-des-plagnettes": {
+   "name": "Rond point des Plagnettes shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-bois-de-la-croix": {
+   "name": "Bois de la Croix shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-bois-des-mernaies": {
+   "name": "Bois des Mernaies shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-caserne-pompiers": {
+   "name": "Caserne Pompiers shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-chanterey": {
+   "name": "Chanterey shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-chapelle-du-pied-de-la-plagne": {
+   "name": "Chapelle du Pied de la Plagne shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-croix-du-milieu": {
+   "name": "Croix du Milieu shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-ecole": {
+   "name": "École shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-l-erigne": {
+   "name": "L'Erigné shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-l-erigne-du-bas": {
+   "name": "L'Erigné du bas shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-la-boucherie": {
+   "name": "La Boucherie shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-la-combe-humbert": {
+   "name": "La Combe Humbert shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-la-mernaz": {
+   "name": "La Mernaz shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-la-mernaz-d-en-haut": {
+   "name": "La Mernaz d'en Haut shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-la-mouille": {
+   "name": "La Mouille shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-la-muraille": {
+   "name": "La Muraille shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-la-passerelle": {
+   "name": "La Passerelle shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-la-salle": {
+   "name": "La Salle shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-le-chargeau": {
+   "name": "Le Chargeau shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-le-cret": {
+   "name": "Le Crêt shuttle stop, Morzine",
+   "description": ""
+  },
+  "shuttle-morzine-le-haut-de-la-croix": {
+   "name": "Le Haut de la Croix shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-le-pied-de-la-croix": {
+   "name": "Le Pied de la Croix shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-le-pleney": {
+   "name": "Le Pleney shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-le-rocher": {
+   "name": "Le Rocher shuttle stop, Morzine",
+   "description": ""
+  },
+  "shuttle-morzine-le-savoie": {
+   "name": "Le Savoie shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-allamands": {
+   "name": "Les Allamands shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-avinieres": {
+   "name": "Les Avinières shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-bois-venants": {
+   "name": "Les Bois Venants shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-combes": {
+   "name": "Les Combes shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-crets": {
+   "name": "Les Crêts shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-encoches": {
+   "name": "Les Encoches shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-floralies": {
+   "name": "Les Floralies shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-granges": {
+   "name": "Les Granges shuttle stop, Morzine",
+   "description": ""
+  },
+  "shuttle-morzine-les-grangettes": {
+   "name": "Les Grangettes shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-lans": {
+   "name": "Les Lans shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-nants": {
+   "name": "Les Nants shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-prodains": {
+   "name": "Les Prodains shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-prodains-d-en-bas": {
+   "name": "Les Prodains d'en bas shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-udrezants": {
+   "name": "Les Udrezants shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-les-udrezants-d-en-haut": {
+   "name": "Les Udrezants d'en Haut shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-mairie": {
+   "name": "Mairie shuttle stop, Morzine",
+   "description": ""
+  },
+  "shuttle-morzine-maison-medicale": {
+   "name": "Maison Médicale shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-mas-d-embel": {
+   "name": "Mas d'Embel shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-mas-metout": {
+   "name": "Mas Metout shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-mas-montant": {
+   "name": "Mas Montant shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-meuniers-bas": {
+   "name": "Meuniers Bas shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-meuniers-haut": {
+   "name": "Meuniers Haut shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-morzine-1000": {
+   "name": "Morzine 1000 shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-nantegue": {
+   "name": "Nantégué shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-office-de-tourisme": {
+   "name": "Office de tourisme shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-parking-de-nyon": {
+   "name": "Parking de Nyon shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-pont-aux-filles": {
+   "name": "Pont aux Filles shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-pont-de-la-ratte": {
+   "name": "Pont de la Ratte shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-pont-des-meuniers": {
+   "name": "Pont des Meuniers shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-puthey-du-bas": {
+   "name": "Puthey du Bas shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-puthey-du-haut": {
+   "name": "Puthey du Haut shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-puthey-du-milieu": {
+   "name": "Puthey du Milieu shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-rond-point-de-la-couttetaz": {
+   "name": "Rond point de la Couttetaz shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-rond-point-de-la-mouille-au-clerc": {
+   "name": "Rond point de la Mouille au Clerc shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-rond-point-de-la-passerelle": {
+   "name": "Rond point de la Passerelle shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-rond-point-du-pied-de-la-plagne": {
+   "name": "Rond point du Pied de la Plagne shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-seraussaix": {
+   "name": "Seraussaix shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-telepherique-de-nyon": {
+   "name": "Téléphérique de Nyon shuttle stop",
+   "description": ""
+  },
+  "shuttle-morzine-villaz-merlin": {
+   "name": "Villaz Merlin shuttle stop",
+   "description": ""
   }
  },
  "categories": {
@@ -3377,6 +3917,7 @@
   "recreational_activities": "Loisirs récréatifs",
   "serviced_chalets": "",
   "shelter": "Refuge",
+  "shuttles": "Navettes gratuites",
   "ski": "Ski",
   "ski_advanced": "Piste noire",
   "ski_easy": "Piste bleu",
@@ -3417,6 +3958,7 @@
   "rental_accommodation": "Hébergements locatifs",
   "restaurants": "restaurants",
   "shops_and_services": "Commerces et services",
+  "shuttles": "Navettes gratuites",
   "ski_lift": "Remontées mécaniques",
   "ski_trail": "Pistes de ski",
   "snowpark": "Snowparks",

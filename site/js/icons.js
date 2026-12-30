@@ -49,9 +49,9 @@ const ICONS = (() => {
   };
   const FAMILY_MATERIAL = {
     activities: 'local_activity', shops_and_services: 'storefront', restaurants: 'restaurant', bars: 'local_bar',
-    mountain_restaurants: 'restaurant', snowpark: 'snowboarding', pinned: 'push_pin', rental_accommodation: 'cottage', producers: 'agriculture', trail_running: 'directions_run', _default: 'location_on'
+    mountain_restaurants: 'restaurant', snowpark: 'snowboarding', pinned: 'push_pin', shuttles: 'airport_shuttle', rental_accommodation: 'cottage', producers: 'agriculture', trail_running: 'directions_run', _default: 'location_on'
   };
-  const FAMILY_COLOR = { nordic_ski_trail: '#1B65D4', trail_running: '#FAB333', stops: '#006FD6', pinned: '#B45309' };
+  const FAMILY_COLOR = { nordic_ski_trail: '#1B65D4', trail_running: '#FAB333', stops: '#006FD6', pinned: '#B45309', shuttles: '#0E7490' };
 
   // Colour icons from the site's sprite, used on the layer chips (as on the original tabs).
   const CHIP_ICON = {

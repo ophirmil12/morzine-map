@@ -133,6 +133,10 @@ whether it costs work on every frame, every move or every minute. If it does, fi
   - `snowparks.json`: the Snow parks group (office line ids, and what was left out and why)
   - `toilets.json`: the Toilets group: the office's five, plus hand-checked ones from OpenStreetMap
     with their OSM ids
+  - `shuttles.json`: the Free shuttles group (Morzine, Montriond and Les Gets stops, timetables in the
+    descriptions). Made by `tools/shuttle_stops.py` from the networks' GTFS feeds on Pysae. The timetables
+    start on the day the tool runs, so rerun it (then the fetch script) when the networks change their times
+    or for a new season.
   - `ski_descriptions_en.json`: piste and lift texts
   - `ski_fixes_2027.json`: lift and piste changes for winter 2026-27
   - `lift_bottoms.json`: bottom station of each lift (made by `tools/lift_bottoms.py` from the

@@ -385,6 +385,23 @@ def main():
                               "label": cat.get("label")}
         print("toilets:", sum(f["properties"]["family"] == wc["family"] for f in pois))
 
+    # Free shuttle stops (Morzine, Montriond and Les Gets), with their timetables in the description.
+    # Made by tools/shuttle_stops.py from the networks' published timetables. Off when the map opens.
+    sh_path = os.path.join(ROOT, "data_src", "shuttles.json")
+    if os.path.exists(sh_path):
+        with open(sh_path, encoding="utf-8") as fh:
+            sh = json.load(fh)
+        for e in sh["stops"]:
+            pois.append({"type": "Feature",
+                         "properties": {"id": e["id"], "family": sh["family"], "category": sh["category"],
+                                        "seasons": ["winter"]},
+                         "geometry": {"type": "Point", "coordinates": [e["lon"], e["lat"]]}})
+            content["fr"]["items"][e["id"]] = {"name": e["name"], "description": ""}
+            content["en"]["items"][e["id"]] = {"name": e["name"], "description": e["description"]}
+        cats[sh["category"]] = {"color": sh["color"], "icon": sh["icon"], "label": sh["label"]}
+        fams[sh["family"]] = {"code": sh["family"], "color": sh["color"], "icon": sh["icon"], "label": sh["label"]}
+        print("shuttle stops:", len(sh["stops"]), "timetables built", sh["built"])
+
     # Pinned places (the House and others) are not built here: they live in the location Worker's
     # database and are edited on the admin page (server/live-location/, site/js/places.js).
 

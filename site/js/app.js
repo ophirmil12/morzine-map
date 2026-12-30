@@ -33,7 +33,7 @@
     mtb:     { families: ['mtb_trail'], icon: 'directions_bike', color: '#c2410c' },
     running: { families: ['trail_running'], icon: 'directions_run', color: '#0f766e' }
   };
-  const POI_ORDER = ['pinned', 'mountain_restaurants', 'toilets', 'activities', 'restaurants', 'bars', 'accommodations', 'rental_accommodation',
+  const POI_ORDER = ['pinned', 'mountain_restaurants', 'toilets', 'shuttles', 'activities', 'restaurants', 'bars', 'accommodations', 'rental_accommodation',
     'shops_and_services', 'producers', 'stops'];
   // Piste colours as on the original site.
   const DIFF_COLOR = { novice: '#66BE58', easy: '#1B65D4', intermediate: '#E11C1C', advanced: '#111111' };

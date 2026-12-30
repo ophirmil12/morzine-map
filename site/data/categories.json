@@ -415,6 +415,11 @@
    "icon": "cabin",
    "group": "accommodation"
   },
+  "shuttles": {
+   "color": "#0E7490",
+   "icon": "airport_shuttle",
+   "group": null
+  },
   "ski": {
    "color": "#FAB333",
    "icon": "downhill_skiing",
@@ -596,6 +601,10 @@
   "shops_and_services": {
    "color": "#FD9215",
    "icon": "store"
+  },
+  "shuttles": {
+   "color": "#0E7490",
+   "icon": "airport_shuttle"
   },
   "ski_lift": {
    "color": "#60666C",
