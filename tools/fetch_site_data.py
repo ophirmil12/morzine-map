@@ -16,7 +16,9 @@ Writes
 Events are skipped: they go out of date quickly.
 Hand-made overlays from data_src/: mountain_food.json (restaurant group),
 ski_fixes_2027.json (lifts and pistes changed since the office data, lines from OSM),
-snowparks.json (snow park group), toilets.json (toilets group, with places from OSM)
+snowparks.json (snow park group), toilets.json (toilets group, with places from OSM),
+shuttles.json (free shuttle stops, from tools/shuttle_stops.py), lift_bottoms.json and
+piste_tops.json (line directions, from tools/lift_bottoms.py and tools/piste_tops.py)
 and ski_descriptions_en.json (piste and lift texts).
 """
 import hashlib
@@ -426,6 +428,27 @@ def main():
                 f["geometry"]["coordinates"] = [part[::-1] for part in parts[::-1]]
                 turned += 1
         print(f"lift lines turned to run bottom to top: {turned}, flat: {len(flat)}")
+
+    # Piste lines run from the top down, so the map's direction arrows point downhill. Top ends come
+    # from the elevation data (tools/piste_tops.py). Nearly level runs are marked "flat" (no arrows).
+    pt_path = os.path.join(ROOT, "data_src", "piste_tops.json")
+    if os.path.exists(pt_path):
+        with open(pt_path, encoding="utf-8") as fh:
+            pt = json.load(fh)
+        flat, turned = set(pt.get("flat", [])), 0
+        for f in trails:
+            p = f["properties"]
+            if p["id"] in flat:
+                p["flat"] = True
+            tops = pt["tops"].get(p["id"])
+            if not tops or len(tops) != len(f["geometry"]["coordinates"]):
+                continue
+            dist = lambda q, t: (q[0] - t[0]) ** 2 + (q[1] - t[1]) ** 2
+            for i, (part, top) in enumerate(zip(f["geometry"]["coordinates"], tops)):
+                if top and dist(part[-1], top) < dist(part[0], top):
+                    f["geometry"]["coordinates"][i] = part[::-1]
+                    turned += 1
+        print(f"piste parts turned to run top to bottom: {turned}, flat: {len(flat)}")
 
     used_cats = {f["properties"]["category"] for f in trails + pois}
     used_fams = {f["properties"]["family"] for f in trails + pois}

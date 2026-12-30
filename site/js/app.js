@@ -307,6 +307,30 @@
         'icon-size': ['interpolate', ['linear'], ['zoom'], 13.6, 0.8, 16, 1.15],
         'icon-allow-overlap': true, 'icon-ignore-placement': true,
         'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map' } });
+    // Piste direction arrows: piste lines run from top to bottom (tools/piste_tops.py), so a solid
+    // triangle in the run's colour points downhill (lifts have open grey chevrons). Closed runs get a
+    // grey one, nearly level runs none. One small image per colour, drawn the first time it is needed.
+    const pisteArrow = (color) => 'piste-arrow-' + color;
+    map.on('styleimagemissing', (e) => {
+      if (!e.id.startsWith('piste-arrow-') || map.hasImage(e.id)) return;
+      const r = Math.min(window.devicePixelRatio || 1, 2), size = 16, px = size * r;
+      const cv = document.createElement('canvas'); cv.width = cv.height = px;
+      const c = cv.getContext('2d'); c.scale(r, r); c.lineJoin = 'round';
+      c.beginPath(); c.moveTo(4.5, 3.5); c.lineTo(12.5, 8); c.lineTo(4.5, 12.5); c.closePath();
+      c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = e.id.slice('piste-arrow-'.length); c.fill();
+      map.addImage(e.id, c.getImageData(0, 0, px, px), { pixelRatio: r });
+    });
+    addSki({ id: 'piste-arrows', type: 'symbol', source: 'trails', minzoom: 13.6,
+      filter: ['all', ['in', ['get', 'family'], ['literal', ['ski_trail', 'snowpark']]],
+        ['in', ['get', 'diff'], ['literal', Object.keys(DIFF_COLOR)]],   // runs only, not snowshoe routes
+        ['!', ['boolean', ['get', 'isLift'], false]], ['!', ['boolean', ['get', 'flat'], false]]],
+      layout: { 'symbol-placement': 'line', 'symbol-spacing': 140,
+        'icon-image': ['case', ['boolean', ['get', 'closed'], false], pisteArrow(CLOSED_COLOR),
+          ['concat', 'piste-arrow-', ['get', 'color']]],
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 13.6, 0.75, 16, 1.1],
+        'icon-allow-overlap': true, 'icon-ignore-placement': true,
+        'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map' } });
     // Lift names along the lines, in grey (lighter grey when the lift is closed).
     addSki({ id: 'lift-labels', type: 'symbol', source: 'trails', minzoom: 13.2,
       filter: ['boolean', ['get', 'isLift'], false],

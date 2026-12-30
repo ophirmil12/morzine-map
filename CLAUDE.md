@@ -98,6 +98,8 @@ whether it costs work on every frame, every move or every minute. If it does, fi
 - **Mountain weather:** a small chip in the top-right corner with an icon, the temperature and ⛰️.
   It shows the top of the slopes (Avoriaz, 1,800 m): Météo-France forecasts through Open-Meteo.
 - **Lifts:** grey direction arrows and grey name labels along the lines.
+- **Ski runs:** solid arrowheads in the run's colour point downhill (grey on closed runs). Nearly level runs
+  and snowshoe routes get none. They must stay different from the lifts' open chevrons.
 - **Home screen:** `site/manifest.webmanifest` (Android) and the apple-* tags in `index.html`
   (iPhone), named "Morzine Map", skier icon on the logo navy. `tools/make_app_icons.py` redraws the icons.
 - **Live status colours:** closed lines are grey and dashed. The update time is green under 10
@@ -142,6 +144,9 @@ whether it costs work on every frame, every move or every minute. If it does, fi
   - `lift_bottoms.json`: bottom station of each lift (made by `tools/lift_bottoms.py` from the
     elevation data). Lift lines are turned to run bottom to top, so the direction arrows point up.
     Nearly flat carpets and rope tows are marked `flat` and get no arrows.
+  - `piste_tops.json`: top end of each piste line (made by `tools/piste_tops.py` from the elevation data).
+    Piste lines are turned to run top to bottom, so their arrows point downhill. Runs with less than 10 m
+    between their ends are marked `flat` and get no arrows.
 - **Winter only for now.** English only for now. French texts are kept in `cold_storage/`.
 
 ## Text
